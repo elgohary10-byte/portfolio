@@ -1,0 +1,2614 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mohamed El-Gohary | PMP Portfolio</title>
+
+<!-- Fonts: IBM Plex Sans Arabic, Cairo, Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    if (typeof tailwind !== 'undefined') {
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              navyCanvas: '#060e1f',
+              navySurface: '#0a1630',
+              navyCard: '#10244a',
+              navyBorder: '#162d59',
+              navyRing: '#1d4ed8',
+              skySteel: '#38bdf8',
+              blueSoft: '#60a5fa',
+              inkPrimary: '#f1f5f9',
+              inkMuted: '#a8b6ca'
+            },
+            fontFamily: {
+              sans: ['Plus Jakarta Sans', 'Inter', 'IBM Plex Sans Arabic', 'Cairo', 'system-ui', '-apple-system', 'sans-serif'],
+              arabic: ['IBM Plex Sans Arabic', 'Cairo', 'Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif']
+            }
+          }
+        }
+      };
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #060e1f;
+      color: #f1f5f9;
+      font-family: 'Plus Jakarta Sans', 'Inter', 'IBM Plex Sans Arabic', 'Cairo', system-ui, -apple-system, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html[dir="rtl"] body {
+      font-family: 'IBM Plex Sans Arabic', 'Cairo', 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    }
+
+    /* Dark navy blend over field photography while preserving natural facial features */
+    .field-photo-frame {
+      position: relative;
+      overflow: hidden;
+      background-color: #0a1630;
+    }
+
+    .field-photo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      filter: brightness(0.88) contrast(1.06) saturate(0.92);
+      display: block;
+    }
+
+    .field-photo-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(6, 14, 31, 0.28) 0%, rgba(10, 22, 48, 0.14) 48%, rgba(6, 14, 31, 0.9) 100%),
+        linear-gradient(90deg, rgba(6, 14, 31, 0.38) 0%, rgba(10, 22, 48, 0.08) 50%, rgba(6, 14, 31, 0.38) 100%);
+      pointer-events: none;
+    }
+
+    /* Ensure full-body field photo always sits on the visual right side of Summary in both LTR and RTL */
+    .summary-hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    @media (min-width: 1024px) {
+      .summary-hero-grid {
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+        gap: 3rem;
+      }
+
+      .summary-text-col {
+        order: 1;
+      }
+
+      .summary-photo-col {
+        order: 2;
+      }
+    }
+
+    .portrait-photo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 18%;
+      filter: brightness(0.92) contrast(1.04) saturate(0.92);
+      display: block;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #060e1f;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #162d59;
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #1d4ed8;
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #060c18 !important;
+      }
+      section {
+        display: block !important;
+        break-inside: avoid;
+      }
+    }
+    /* ===== Mobile typography boost (phones only, below Tailwind's sm breakpoint) =====
+       Only font-size / line-height are touched. Header, nav, colors, layout and scripts are unchanged. */
+    @media (max-width: 639px) {
+      body { font-size: 17px; line-height: 1.8; }
+
+      /* Main title */
+      main h1 { font-size: 2.35rem !important; line-height: 1.2 !important; }
+
+      /* Section headings: Resume / Portfolio / Contact */
+      main h2 { font-size: 2.1rem !important; line-height: 1.25 !important; }
+
+      /* Section labels: Summary / About / Resume / Portfolio / Contact */
+      main p.text-base.font-bold,
+      main p.text-sm.font-bold { font-size: 1.35rem !important; line-height: 1.4 !important; }
+
+      /* Sub-headings (cards, resume blocks, contact blocks, project modal title) */
+      main h3, #projectModal h3 { font-size: 1.3rem !important; line-height: 1.4 !important; }
+      main h3.text-sm, main h3.text-base { font-size: 1.25rem !important; line-height: 1.4 !important; }
+      main h4, #projectModal h4 { font-size: 0.95rem !important; line-height: 1.5 !important; }
+
+      /* Body text scale for content area and project popup */
+      main .text-xs, #projectModal .text-xs { font-size: 0.95rem !important; line-height: 1.6 !important; }
+      main .text-sm, #projectModal .text-sm { font-size: 1.05rem !important; line-height: 1.7 !important; }
+      main .text-base, #projectModal .text-base { font-size: 1.15rem !important; line-height: 1.7 !important; }
+      main .text-lg, #projectModal .text-lg { font-size: 1.35rem !important; line-height: 1.5 !important; }
+      main .text-xl, #projectModal .text-xl { font-size: 1.5rem !important; line-height: 1.45 !important; }
+      main .text-2xl, #projectModal .text-2xl { font-size: 1.85rem !important; line-height: 1.3 !important; }
+      main .text-\[11px\], #projectModal .text-\[11px\] { font-size: 0.85rem !important; line-height: 1.5 !important; }
+
+      /* Re-assert heading sizes after the generic scale above */
+      main h1 { font-size: 2.35rem !important; }
+      main h2 { font-size: 2.1rem !important; }
+      main h3.text-xl, main h3.text-2xl { font-size: 1.5rem !important; }
+      #projectModal h3.text-lg { font-size: 1.4rem !important; }
+
+      /* Main summary / about paragraphs */
+      #summaryText, #aboutText, #portfolioIntro, #resProfileSummary, #modalProjDetails {
+        font-size: 1.1rem !important; line-height: 1.8 !important;
+      }
+      #heroRoleLine { font-size: 1.15rem !important; line-height: 1.6 !important; }
+    }
+
+    /* ===== Visual polish: gold accent, Arabic letter-spacing, cards, heading rules ===== */
+    :root { --gold: #c9a96e; --gold-soft: rgba(201, 169, 110, 0.55); }
+
+    /* 1) Arabic: no letter-spacing / uppercase (keeps letters connected); English keeps its tracking */
+    html[dir="rtl"] .tracking-wide,
+    html[dir="rtl"] .tracking-wider,
+    html[dir="rtl"] .tracking-tight,
+    html[dir="rtl"] .tracking-widest { letter-spacing: normal !important; }
+    html[dir="rtl"] .uppercase { text-transform: none !important; }
+
+    /* 2) Gold accent, used sparingly: small section labels and sub-section titles */
+    main p.font-bold.text-skySteel,
+    main h3.font-bold.text-skySteel { color: var(--gold) !important; }
+
+    /* 6) Short gold rule under main section headings */
+    main h2::after {
+      content: "";
+      display: block;
+      width: 52px;
+      height: 3px;
+      margin-top: 0.7rem;
+      border-radius: 3px;
+      background: linear-gradient(90deg, var(--gold), rgba(201, 169, 110, 0.15));
+    }
+    html[dir="rtl"] main h2::after {
+      background: linear-gradient(270deg, var(--gold), rgba(201, 169, 110, 0.15));
+    }
+
+    /* 4) Cards: soft gradient, gentle shadow, unified radius, subtle lift on interactive cards */
+    main .rounded-xl.bg-navyCard:not(input):not(textarea),
+    main .rounded-2xl.bg-navyCard,
+    #projectModal .rounded-2xl.bg-navyCard {
+      background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0) 60%);
+      box-shadow: 0 10px 28px -16px rgba(0, 0, 0, 0.65);
+    }
+    main .rounded-xl.bg-navySurface:not(input):not(textarea) {
+      background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.025), rgba(255, 255, 255, 0) 60%);
+    }
+    main .rounded-xl:not(input):not(textarea):not(label):not(button.shrink-0) { border-radius: 16px; }
+    main .rounded-2xl { border-radius: 20px; }
+
+    main button.rounded-xl.bg-navyCard {
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    main button.rounded-xl.bg-navyCard:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold-soft);
+      box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.75);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      main button.rounded-xl.bg-navyCard:hover { transform: none; }
+    }
+
+    /* ===== Mobile header / top navigation readability (phones only) =====
+       Brand and language button stay on the first row; the four nav links get their own full-width row. */
+    @media (max-width: 639px) {
+      header > div { height: auto !important; flex-wrap: wrap; row-gap: 0.25rem; padding-top: 0.6rem; padding-bottom: 0.35rem; }
+      header #brandName { font-size: 1.1rem !important; line-height: 1.5 !important; }
+      header button > span.w-8 { font-size: 0.85rem !important; }
+      header #langBtn { font-size: 1rem !important; padding: 0.4rem 0.9rem !important; }
+      header nav { order: 3; width: 100%; justify-content: space-between; gap: 0.25rem !important; }
+      header .nav-link { font-size: 1.05rem !important; line-height: 1.5 !important; padding: 0.5rem 0.45rem !important; flex: 1 1 auto; text-align: center; }
+    }
+
+  </style>
+</head>
+<body class="bg-navyCanvas text-inkPrimary selection:bg-skySteel/25 selection:text-blueSoft min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar (Strictly 4 Navigation Links: About, Resume, Portfolio, Contact + Language Toggle) -->
+  <header class="sticky top-0 z-40 bg-navyCanvas/90 backdrop-blur-md border-b border-navyBorder no-print">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand / Home Trigger -->
+      <button
+        type="button"
+        onclick="handleBrandClick()"
+        class="flex items-center gap-2.5 text-start cursor-pointer group shrink-0"
+      >
+        <span class="w-8 h-8 rounded-lg bg-navyCard border border-navyRing text-blueSoft text-xs font-bold flex items-center justify-center tracking-wider group-hover:border-skySteel transition-colors">
+          MG
+        </span>
+        <span id="brandName" class="text-sm sm:text-base font-semibold text-inkPrimary group-hover:text-blueSoft transition-colors">
+          محمد السيد الجوهري
+        </span>
+      </button>
+
+      <!-- Four Navigation Links -->
+      <nav aria-label="Main Navigation" class="flex items-center gap-1 sm:gap-2 overflow-x-auto">
+        <button
+          type="button"
+          data-nav="about"
+          onclick="navigateTo('about')"
+          data-i18n="nav_about"
+          class="nav-link px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-inkMuted hover:text-inkPrimary transition-colors whitespace-nowrap cursor-pointer"
+        >
+          About
+        </button>
+        <button
+          type="button"
+          data-nav="resume"
+          onclick="navigateTo('resume')"
+          data-i18n="nav_resume"
+          class="nav-link px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-inkMuted hover:text-inkPrimary transition-colors whitespace-nowrap cursor-pointer"
+        >
+          Resume
+        </button>
+        <button
+          type="button"
+          data-nav="portfolio"
+          onclick="navigateTo('portfolio')"
+          data-i18n="nav_portfolio"
+          class="nav-link px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-inkMuted hover:text-inkPrimary transition-colors whitespace-nowrap cursor-pointer"
+        >
+          Portfolio
+        </button>
+        <button
+          type="button"
+          data-nav="contact"
+          onclick="navigateTo('contact')"
+          data-i18n="nav_contact"
+          class="nav-link px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-inkMuted hover:text-inkPrimary transition-colors whitespace-nowrap cursor-pointer"
+        >
+          Contact
+        </button>
+      </nav>
+
+      <!-- Instant AR / EN Language Toggle -->
+      <button
+        id="langBtn"
+        type="button"
+        onclick="toggleLanguage()"
+        class="px-3 py-1.5 rounded-lg border border-navyRing bg-navyCard hover:bg-navySurface hover:border-skySteel text-xs font-semibold text-blueSoft transition-colors shrink-0 cursor-pointer"
+      >
+        English
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-5xl w-full mx-auto px-4 sm:px-6 flex-1">
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 1: ABOUT / HOME LANDING (Clean Summary + About + Links + Field Photo) -->
+    <!-- ===================================================================== -->
+    <section id="view-about" class="py-10 sm:py-16">
+      <div class="summary-hero-grid">
+        <!-- Summary, About & Direct Links (Visual Left on Desktop) -->
+        <div class="summary-text-col space-y-10">
+          <!-- Concise Summary -->
+          <div class="space-y-3.5">
+            <p class="text-base sm:text-lg font-bold tracking-wide text-skySteel" data-i18n="summary_label">
+              Summary
+            </p>
+            <h1 id="heroTitle" class="text-3xl sm:text-5xl font-extrabold tracking-tight text-inkPrimary leading-tight">
+              محمد السيد الجوهري، PMP
+            </h1>
+            <p id="heroRoleLine" class="text-sm sm:text-base font-semibold text-blueSoft">
+              مدير مشاريع معتمد PMP · مهندس مدني (بكالوريوس) · عضو الهيئة السعودية للمهندسين
+            </p>
+            <p id="summaryText" class="text-sm sm:text-base text-inkMuted leading-relaxed">
+              مهندس مدني ومدير مشاريع معتمد PMP بخبرة تتجاوز 17 عاماً في قيادة دورة حياة المشاريع الإنشائية والسكنية والتعليمية والسياحية والتجارية والرياضية والبنية التحتية في المملكة العربية السعودية ومصر، من التقدير والتخطيط والتوريد حتى التنفيذ وضبط الجودة والتكلفة والتسليم النهائي.
+            </p>
+          </div>
+
+          <!-- Concise About -->
+          <div class="space-y-3 pt-7 border-t border-navyBorder">
+            <p class="text-base sm:text-lg font-bold tracking-wide text-skySteel" data-i18n="about_label">
+              About
+            </p>
+            <p id="aboutText" class="text-sm sm:text-base text-inkMuted leading-relaxed">
+              مقيم في المدينة المنورة وينبع بالمملكة العربية السعودية، بخبرة عملية في المكتب الفني والتنفيذ الميداني وإدارة المقاولين واعتمادات الاستشاريين والجهات الإشرافية (رقم اعتماد PMP: 3644154 ساري حتى سبتمبر 2029، وعضوية الهيئة السعودية للمهندسين السارية رقم: 134865).
+            </p>
+          </div>
+
+          <!-- Direct Navigation Links: Resume, Portfolio, Contact -->
+          <div class="pt-7 border-t border-navyBorder">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+              <button
+                type="button"
+                onclick="navigateTo('resume')"
+                class="p-4 rounded-xl bg-navyCard hover:bg-navySurface border border-navyBorder hover:border-skySteel text-start transition-all cursor-pointer group"
+              >
+                <div class="flex items-center justify-between">
+                  <span class="text-base font-bold text-inkPrimary group-hover:text-blueSoft transition-colors" data-i18n="nav_resume">Resume</span>
+                  <span class="text-skySteel text-sm" aria-hidden="true">↗</span>
+                </div>
+                <p class="text-xs sm:text-sm text-inkMuted mt-1" data-i18n="card_resume_hint">الخبرات والاعتمادات والتعليم</p>
+              </button>
+
+              <button
+                type="button"
+                onclick="navigateTo('portfolio')"
+                class="p-4 rounded-xl bg-navyCard hover:bg-navySurface border border-navyBorder hover:border-skySteel text-start transition-all cursor-pointer group"
+              >
+                <div class="flex items-center justify-between">
+                  <span class="text-base font-bold text-inkPrimary group-hover:text-blueSoft transition-colors" data-i18n="nav_portfolio">Portfolio</span>
+                  <span class="text-skySteel text-sm" aria-hidden="true">↗</span>
+                </div>
+                <p class="text-xs sm:text-sm text-inkMuted mt-1" data-i18n="card_portfolio_hint">10 مشاريع وتفاصيلها الكاملة</p>
+              </button>
+
+              <button
+                type="button"
+                onclick="navigateTo('contact')"
+                class="p-4 rounded-xl bg-navyCard hover:bg-navySurface border border-navyBorder hover:border-skySteel text-start transition-all cursor-pointer group"
+              >
+                <div class="flex items-center justify-between">
+                  <span class="text-base font-bold text-inkPrimary group-hover:text-blueSoft transition-colors" data-i18n="nav_contact">Contact</span>
+                  <span class="text-skySteel text-sm" aria-hidden="true">↗</span>
+                </div>
+                <p class="text-xs sm:text-sm text-inkMuted mt-1" data-i18n="card_contact_hint">الهاتف، واتساب، البريد وLinkedIn</p>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Full-Body Field Site Photo (Visual Right on Desktop in both EN/LTR and AR/RTL) -->
+        <div class="summary-photo-col space-y-3">
+          <div class="field-photo-frame rounded-2xl border border-navyRing shadow-xl aspect-[3/4] max-h-[560px] w-full">
+            <img
+              id="fieldSiteImg"
+              alt="Mohamed El-Gohary full-body field photo at construction site"
+              class="field-photo-img"
+            />
+            <div class="field-photo-scrim"></div>
+            <div class="absolute bottom-4 inset-x-4 z-10 flex items-end justify-between gap-2">
+              <div>
+                <div id="fieldBadgeLabel" class="text-[11px] font-semibold uppercase tracking-wider text-skySteel">
+                  Field Construction · KSA
+                </div>
+                <div id="fieldBadgeSub" class="text-xs text-inkPrimary/90 mt-0.5">
+                  Site Execution &amp; Structural Supervision
+                </div>
+              </div>
+              <label class="edit-only hidden px-2.5 py-1.5 rounded-lg bg-navyCanvas/85 hover:bg-navyCard border border-navyRing text-[11px] font-medium text-blueSoft cursor-pointer transition-colors no-print">
+                <span data-i18n="btn_replace_field">تغيير الصورة</span>
+                <input type="file" accept="image/*" class="hidden" onchange="handleCustomPhoto(event, 'field')" />
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2: RESUME (Personal Portrait + Full CV & Credentials)             -->
+    <!-- ===================================================================== -->
+    <section id="view-resume" class="hidden py-12 sm:py-16 space-y-10">
+      <!-- Resume Header -->
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-navyBorder pb-5">
+        <div>
+          <p class="text-sm sm:text-base font-bold tracking-wide text-skySteel" data-i18n="nav_resume">Resume</p>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-inkPrimary mt-1" data-i18n="resume_heading">
+            السيرة الذاتية — Curriculum Vitae
+          </h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <a
+            id="downloadCvLink"
+            href="Mohamed-ElGohary-CV.pdf"
+            download="Mohamed-ElGohary-CV.pdf"
+            onclick="handleDownloadCv(event)"
+            class="px-3.5 py-2 rounded-lg bg-skySteel hover:bg-blueSoft text-navyCanvas text-xs font-bold transition-colors inline-flex items-center gap-1.5"
+            data-i18n="btn_download_cv"
+          >
+            Download CV
+          </a>
+          <label class="edit-only hidden px-3 py-2 rounded-lg border border-navyRing bg-navyCard hover:bg-navySurface hover:border-skySteel text-xs font-semibold text-blueSoft cursor-pointer transition-colors">
+            <span data-i18n="btn_update_cv">تحديث ملف CV</span>
+            <input type="file" accept=".pdf,.doc,.docx,application/pdf" class="hidden" onchange="handleCvFileUpload(event)" />
+          </label>
+        </div>
+      </div>
+
+      <!-- Profile Summary Card with Personal Portrait -->
+      <div class="p-6 rounded-2xl bg-navyCard border border-navyBorder grid grid-cols-1 md:grid-cols-[200px_1fr] gap-6 items-center">
+        <div class="space-y-2.5">
+          <div class="w-44 sm:w-48 aspect-[4/5] mx-auto rounded-xl overflow-hidden border border-navyRing bg-navySurface">
+            <img
+              id="personalPortraitImg"
+              alt="Mohamed El-Gohary personal portrait"
+              class="portrait-photo-img"
+            />
+          </div>
+          <div class="edit-only hidden text-center no-print">
+            <label class="inline-block px-3 py-1.5 rounded-lg border border-navyRing bg-navySurface hover:border-skySteel text-[11px] font-medium text-blueSoft cursor-pointer transition-colors">
+              <span data-i18n="btn_replace_portrait">تحديث الصورة الشخصية</span>
+              <input type="file" accept="image/*" class="hidden" onchange="handleCustomPhoto(event, 'portrait')" />
+            </label>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <h3 id="resProfileName" class="text-xl sm:text-2xl font-extrabold text-inkPrimary"></h3>
+          <p id="resProfileHeadline" class="text-xs sm:text-sm font-semibold text-blueSoft"></p>
+          <p id="resProfileSummary" class="text-xs sm:text-sm text-inkMuted leading-relaxed"></p>
+          <div id="resCredBadges" class="flex flex-wrap gap-2 pt-1"></div>
+        </div>
+      </div>
+
+      <!-- Two-Column Credentials, Education, Skills & Additional Info -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="p-6 rounded-xl bg-navyCard border border-navyBorder space-y-3">
+          <h3 class="text-sm sm:text-base font-bold tracking-wide text-skySteel" data-i18n="res_creds_title">
+            الاعتمادات والعضويات والدورات
+          </h3>
+          <ul id="resumeCredsList" class="space-y-2.5 text-sm text-inkPrimary"></ul>
+        </div>
+
+        <div class="p-6 rounded-xl bg-navyCard border border-navyBorder space-y-3">
+          <h3 class="text-sm sm:text-base font-bold tracking-wide text-skySteel" data-i18n="res_edu_title">
+            التعليم والمهارات والبيانات الأساسية
+          </h3>
+          <ul id="resumeEduList" class="space-y-2.5 text-sm text-inkPrimary"></ul>
+        </div>
+      </div>
+
+      <!-- Progressive Work Experience -->
+      <div class="p-6 rounded-xl bg-navyCard border border-navyBorder space-y-5">
+        <h3 class="text-sm sm:text-base font-bold tracking-wide text-skySteel" data-i18n="res_exp_title">
+          الخبرات العملية (17+ عاماً · المملكة العربية السعودية ومصر)
+        </h3>
+        <div id="resumeExpList" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 3: PORTFOLIO (Summary + 10 Projects with Images + Detail Modal)  -->
+    <!-- ===================================================================== -->
+    <section id="view-portfolio" class="hidden py-12 sm:py-16 space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-navyBorder pb-5">
+        <div class="space-y-1.5">
+          <p class="text-sm sm:text-base font-bold tracking-wide text-skySteel" data-i18n="nav_portfolio">Portfolio</p>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-inkPrimary" data-i18n="portfolio_heading">
+            المشاريع المختارة (10 مشاريع)
+          </h2>
+          <p id="portfolioIntro" class="text-xs sm:text-sm text-inkMuted max-w-2xl leading-relaxed"></p>
+        </div>
+        <button
+          type="button"
+          onclick="resetProjectsStorage()"
+          class="edit-only hidden px-3 py-1.5 rounded-lg border border-navyRing bg-navyCard hover:bg-navySurface text-xs font-medium text-inkMuted hover:text-inkPrimary cursor-pointer self-start sm:self-auto no-print transition-colors"
+          data-i18n="btn_reset_saved"
+        >
+          استعادة البيانات المحفوظة
+        </button>
+      </div>
+
+      <div id="portfolioGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 4: CONTACT (Personal +966 595 924 232 First, then Company, Email, LinkedIn) -->
+    <!-- ===================================================================== -->
+    <section id="view-contact" class="hidden py-12 sm:py-16 space-y-8">
+      <div class="border-b border-navyBorder pb-5">
+        <p class="text-sm sm:text-base font-bold tracking-wide text-skySteel" data-i18n="nav_contact">Contact</p>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-inkPrimary mt-1" data-i18n="contact_heading">
+          بيانات التواصل المباشر
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Phone & WhatsApp (Personal 232 FIRST, Company 634 SECOND) -->
+        <div class="p-6 rounded-xl bg-navyCard border border-navyBorder space-y-4">
+          <h3 class="text-sm sm:text-base font-bold tracking-wide text-skySteel" data-i18n="contact_phone_title">
+            الهاتف والواتساب
+          </h3>
+
+          <div class="space-y-4">
+            <!-- 1. Personal Phone / WhatsApp -->
+            <div class="p-4 rounded-xl bg-navySurface border border-navyRing/70 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div class="text-xs font-medium text-blueSoft" data-i18n="lbl_phone_personal">الجوال / واتساب الشخصي</div>
+                <div class="text-sm sm:text-base font-bold text-inkPrimary mt-0.5" dir="ltr">+966 595 924 232</div>
+              </div>
+              <div class="flex items-center gap-2">
+                <a
+                  href="tel:+966595924232"
+                  data-i18n-title="btn_call"
+                  data-i18n-aria="btn_call"
+                  title="Call"
+                  aria-label="Call"
+                  class="w-9 h-9 rounded-lg bg-skySteel text-navyCanvas hover:bg-blueSoft transition-colors inline-flex items-center justify-center shrink-0"
+                >
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                  </svg>
+                </a>
+                <a
+                  href="https://wa.me/966595924232"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-i18n-title="btn_wa"
+                  data-i18n-aria="btn_wa"
+                  title="WhatsApp"
+                  aria-label="WhatsApp"
+                  class="w-9 h-9 rounded-lg border border-navyRing bg-navyCard text-blueSoft hover:border-skySteel hover:text-inkPrimary transition-colors inline-flex items-center justify-center shrink-0"
+                >
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/>
+                    <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/>
+                  </svg>
+                </a>
+                <button
+                  type="button"
+                  onclick="copyText('+966 595 924 232')"
+                  data-i18n-title="btn_copy"
+                  data-i18n-aria="btn_copy"
+                  title="Copy"
+                  aria-label="Copy"
+                  class="w-9 h-9 rounded-lg border border-navyBorder bg-navyCanvas text-inkMuted hover:text-inkPrimary hover:border-navyRing cursor-pointer transition-colors inline-flex items-center justify-center shrink-0"
+                >
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- 2. Business Mobile -->
+            <div class="p-4 rounded-xl bg-navySurface border border-navyBorder flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div class="text-xs font-medium text-inkMuted" data-i18n="lbl_phone_company">Business Mobile</div>
+                <div class="text-sm sm:text-base font-bold text-inkPrimary mt-0.5" dir="ltr">+966 566 248 634</div>
+              </div>
+              <div class="flex items-center gap-2">
+                <a
+                  href="tel:+966566248634"
+                  data-i18n-title="btn_call"
+                  data-i18n-aria="btn_call"
+                  title="Call"
+                  aria-label="Call"
+                  class="w-9 h-9 rounded-lg bg-skySteel text-navyCanvas hover:bg-blueSoft transition-colors inline-flex items-center justify-center shrink-0"
+                >
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                  </svg>
+                </a>
+                <a
+                  href="https://wa.me/966566248634"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-i18n-title="btn_wa"
+                  data-i18n-aria="btn_wa"
+                  title="WhatsApp"
+                  aria-label="WhatsApp"
+                  class="w-9 h-9 rounded-lg border border-navyRing bg-navyCard text-blueSoft hover:border-skySteel hover:text-inkPrimary transition-colors inline-flex items-center justify-center shrink-0"
+                >
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/>
+                    <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/>
+                  </svg>
+                </a>
+                <button
+                  type="button"
+                  onclick="copyText('+966 566 248 634')"
+                  data-i18n-title="btn_copy"
+                  data-i18n-aria="btn_copy"
+                  title="Copy"
+                  aria-label="Copy"
+                  class="w-9 h-9 rounded-lg border border-navyBorder bg-navyCanvas text-inkMuted hover:text-inkPrimary hover:border-navyRing cursor-pointer transition-colors inline-flex items-center justify-center shrink-0"
+                >
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Email & LinkedIn -->
+        <div class="p-6 rounded-xl bg-navyCard border border-navyBorder space-y-4">
+          <h3 class="text-sm sm:text-base font-bold tracking-wide text-skySteel" data-i18n="contact_online_title">
+            البريد الإلكتروني وLinkedIn
+          </h3>
+
+          <div class="space-y-4">
+            <div class="p-4 rounded-xl bg-navySurface border border-navyBorder flex flex-wrap items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="text-xs text-inkMuted" data-i18n="lbl_email">البريد الإلكتروني</div>
+                <a href="mailto:elgohary10@gmail.com" class="text-sm sm:text-base font-semibold text-blueSoft hover:underline break-all mt-0.5 inline-block">
+                  elgohary10@gmail.com
+                </a>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <a
+                  href="mailto:elgohary10@gmail.com"
+                  data-i18n-title="btn_email"
+                  data-i18n-aria="btn_email"
+                  title="Email"
+                  aria-label="Email"
+                  class="w-9 h-9 rounded-lg bg-skySteel text-navyCanvas hover:bg-blueSoft transition-colors inline-flex items-center justify-center shrink-0"
+                >
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="4" width="20" height="16" rx="2"/>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                  </svg>
+                </a>
+                <button
+                  type="button"
+                  onclick="copyText('elgohary10@gmail.com')"
+                  data-i18n-title="btn_copy"
+                  data-i18n-aria="btn_copy"
+                  title="Copy"
+                  aria-label="Copy"
+                  class="w-9 h-9 rounded-lg border border-navyBorder bg-navyCanvas text-inkMuted hover:text-inkPrimary hover:border-navyRing cursor-pointer transition-colors inline-flex items-center justify-center shrink-0"
+                >
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-navySurface border border-navyBorder flex flex-wrap items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="text-xs text-inkMuted">LinkedIn</div>
+                <div class="text-sm font-semibold text-inkPrimary truncate mt-0.5" dir="ltr">
+                  linkedin.com/in/mohamed-elgohary-pmp-46869b205
+                </div>
+              </div>
+              <a
+                href="https://www.linkedin.com/in/mohamed-elgohary-pmp-46869b205/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-3.5 py-1.5 rounded-lg border border-navyRing bg-navyCard hover:border-skySteel text-xs font-semibold text-blueSoft shrink-0 transition-colors"
+                data-i18n="btn_linkedin"
+              >
+                LinkedIn ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Project Drill-Down Modal -->
+  <div
+    id="projectModal"
+    class="fixed inset-0 z-50 hidden bg-navyCanvas/85 backdrop-blur-sm p-4 sm:p-6 overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalProjTitle"
+    onclick="if(event.target === this) closeProjectModal()"
+  >
+    <div class="max-w-3xl mx-auto my-6 rounded-2xl bg-navyCard border border-navyRing shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 bg-navySurface border-b border-navyBorder flex items-start justify-between gap-4">
+        <div>
+          <div id="modalProjLocation" class="text-xs font-semibold uppercase tracking-wider text-skySteel"></div>
+          <h3 id="modalProjTitle" class="text-lg sm:text-xl font-bold text-inkPrimary mt-0.5"></h3>
+          <div id="modalProjRole" class="text-xs sm:text-sm text-inkMuted mt-0.5"></div>
+        </div>
+        <button
+          type="button"
+          onclick="closeProjectModal()"
+          class="w-8 h-8 rounded-lg border border-navyRing bg-navyCard hover:bg-navyCanvas text-inkPrimary flex items-center justify-center text-sm font-bold shrink-0 cursor-pointer transition-colors"
+          aria-label="Close"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="p-6 space-y-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="p-3.5 rounded-xl bg-navySurface border border-navyBorder">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-inkMuted" data-i18n="spec_value">القيمة / الحجم</div>
+            <div id="modalProjValue" class="text-sm font-bold text-blueSoft mt-1"></div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-navySurface border border-navyBorder">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-inkMuted" data-i18n="spec_scope">النطاق والمكونات</div>
+            <div id="modalProjScope" class="text-sm font-bold text-inkPrimary mt-1"></div>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-skySteel mb-2" data-i18n="spec_details">
+            التفاصيل والمواصفات الفنية
+          </h4>
+          <p id="modalProjDetails" class="text-sm text-inkMuted leading-relaxed whitespace-pre-line"></p>
+        </div>
+
+        <div class="border-t border-navyBorder pt-5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <label for="modalProjNotes" class="text-xs font-semibold uppercase tracking-wider text-skySteel" data-i18n="spec_notes">
+              ملاحظات المشروع
+            </label>
+            <button
+              type="button"
+              onclick="saveCurrentProjectNotes()"
+              class="edit-only hidden px-3 py-1 rounded-lg border border-navyRing bg-navySurface hover:border-skySteel text-xs font-semibold text-blueSoft cursor-pointer transition-colors"
+              data-i18n="btn_save_notes"
+            >
+              حفظ الملاحظة
+            </button>
+          </div>
+          <textarea
+            id="modalProjNotes"
+            rows="3"
+            class="w-full rounded-xl bg-navySurface border border-navyBorder focus:border-skySteel focus:outline-none p-3 text-sm text-inkPrimary placeholder-inkMuted/60"
+            data-i18n-placeholder="notes_placeholder"
+            placeholder="أضف ملاحظات الموقع أو مخططات التنفيذ أو المراحل..."
+          ></textarea>
+        </div>
+
+        <div class="border-t border-navyBorder pt-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="text-xs font-semibold uppercase tracking-wider text-skySteel" data-i18n="spec_visuals">
+              الرسم الهندسي وصور المشروع
+            </h4>
+            <label class="edit-only hidden px-3 py-1.5 rounded-lg bg-skySteel text-navyCanvas text-xs font-bold cursor-pointer hover:bg-blueSoft transition-colors">
+              <span data-i18n="btn_upload_photo">+ إضافة صورة</span>
+              <input type="file" accept="image/*" multiple class="hidden" onchange="handlePhotoUpload(event)" />
+            </label>
+          </div>
+          <div id="modalProjMedia" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div
+    id="toast"
+    class="fixed bottom-5 end-5 z-60 hidden px-4 py-2.5 rounded-lg bg-navyCard border border-skySteel text-inkPrimary text-xs font-medium shadow-lg"
+    role="status"
+  ></div>
+
+  <script>
+    // =========================================================================
+    // 0. CV Paths & Initial Projects Clone Helper
+    // =========================================================================
+    const DEFAULT_CV_PATH = 'Mohamed-ElGohary-CV.pdf';
+    const CV_CANDIDATE_PATHS = [
+      'Mohamed-ElGohary-CV.pdf',
+      './Mohamed-ElGohary-CV.pdf',
+      'CV.pdf',
+      './CV.pdf',
+      'cv.pdf',
+      './cv.pdf',
+      'Mohamed_ElGohary_CV.pdf',
+      'Mohamed-El-Gohary-CV.pdf'
+    ];
+
+    function cloneInitialProjects() {
+      return INITIAL_PROJECTS.map((proj) => ({
+        ...proj,
+        title: { ...(proj.title || {}) },
+        location: { ...(proj.location || {}) },
+        role: { ...(proj.role || {}) },
+        value: { ...(proj.value || {}) },
+        scope: { ...(proj.scope || {}) },
+        summary: { ...(proj.summary || {}) },
+        details: { ...(proj.details || {}) },
+        svgTag: { ...(proj.svgTag || {}) },
+        photoCandidates: PUBLIC_PROJECT_PHOTOS[proj.id]
+          ? PUBLIC_PROJECT_PHOTOS[proj.id].map((list) => [...list])
+          : [],
+        photos: Array.isArray(proj.photos) ? [...proj.photos] : [],
+        notes: proj.notes || ''
+      }));
+    }
+
+    // =========================================================================
+    // 1. Public Image Paths for All Visitors + Local Override / Fallback Support
+    // =========================================================================
+    // Place your image files inside `images/` next to `index.html` (Paint saves as
+    // .jpeg or .jpg or .png — all are supported automatically):
+    //   - images/field-site.jpg (or .jpeg / .png)
+    //   - images/personal-portrait.jpg (or .jpeg / .png)
+    //   - images/projects/proj-01.jpeg (Hijra) and proj-02.jpg ... proj-10.jpg
+    const IMAGE_EXTENSIONS = ['jpg', 'jpeg', 'png', 'webp', 'JPG', 'JPEG', 'PNG', 'WEBP'];
+    const HIJRA_EXTENSIONS = ['jpeg', 'jpg', 'png', 'webp', 'JPEG', 'JPG', 'PNG', 'WEBP'];
+
+    function buildCandidatePaths(baseWithoutExt, customExts) {
+      const bases = [baseWithoutExt];
+      const projMatch = baseWithoutExt.match(/^(images\/projects\/)proj-(\d{2})$/);
+      if (projMatch) {
+        const prefix = projMatch[1];
+        const num = projMatch[2];
+        const shortNum = String(parseInt(num, 10));
+        bases.push(`${prefix}project-${num}`);
+        bases.push(`${prefix}project-${shortNum}`);
+        bases.push(`${prefix}proj-${shortNum}`);
+        bases.push(`${prefix}${num}`);
+        bases.push(`${prefix}${shortNum}`);
+        bases.push(`${prefix}hijra-${num}`);
+        bases.push(`${prefix}hijra-${shortNum}`);
+        bases.push(`${prefix}hijra`);
+        bases.push(`${prefix}al-hijra`);
+        // Also check if user placed project images directly under images/ or root
+        bases.push(`images/proj-${num}`);
+        bases.push(`images/proj-${shortNum}`);
+        bases.push(`images/hijra`);
+        bases.push(`images/al-hijra`);
+        bases.push(`proj-${num}`);
+        bases.push(`proj-${shortNum}`);
+        bases.push(`hijra`);
+        bases.push(`al-hijra`);
+      } else if (baseWithoutExt === 'images/field-site') {
+        bases.push('field-site');
+        bases.push('images/field');
+        bases.push('field');
+        bases.push('images/site');
+        bases.push('site');
+      } else if (baseWithoutExt === 'images/personal-portrait') {
+        bases.push('personal-portrait');
+        bases.push('images/portrait');
+        bases.push('portrait');
+        bases.push('images/profile');
+        bases.push('profile');
+        bases.push('images/photo');
+        bases.push('photo');
+      } else if (baseWithoutExt.startsWith('images/')) {
+        bases.push(baseWithoutExt.replace(/^images\//, ''));
+      }
+
+      const exts = Array.isArray(customExts) && customExts.length ? customExts : IMAGE_EXTENSIONS;
+      const list = [];
+      bases.forEach((b) => {
+        exts.forEach((ext) => {
+          list.push(`${b}.${ext}`);
+          list.push(`./${b}.${ext}`);
+        });
+      });
+      return [...new Set(list)];
+    }
+
+    function probeFirstAvailableImage(candidates, fallbackSrc, onResolved) {
+      if (!Array.isArray(candidates) || !candidates.length) {
+        if (onResolved) onResolved(fallbackSrc);
+        return;
+      }
+
+      const dataUrl = candidates.find((c) => typeof c === 'string' && c.startsWith('data:'));
+      if (dataUrl) {
+        if (onResolved) onResolved(dataUrl);
+        return;
+      }
+
+      let index = 0;
+      const tryNext = () => {
+        if (index >= candidates.length) {
+          if (onResolved) onResolved(fallbackSrc);
+          return;
+        }
+        const candidateUrl = candidates[index++];
+        const tester = new Image();
+        tester.onload = () => {
+          if (tester.naturalWidth > 0 && tester.naturalHeight > 0) {
+            if (onResolved) onResolved(candidateUrl);
+          } else {
+            tryNext();
+          }
+        };
+        tester.onerror = () => {
+          tryNext();
+        };
+        tester.src = candidateUrl;
+      };
+      tryNext();
+    }
+
+    const PUBLIC_MEDIA_PATHS = {
+      field: buildCandidatePaths('images/field-site'),
+      portrait: buildCandidatePaths('images/personal-portrait')
+    };
+
+    const PUBLIC_PROJECT_PHOTOS = {
+      'proj-01-hijra-school': [buildCandidatePaths('images/projects/proj-01', HIJRA_EXTENSIONS)],
+      'proj-02-uhud-resort': [buildCandidatePaths('images/projects/proj-02', IMAGE_EXTENSIONS)],
+      'proj-03-oloum-sharia': [buildCandidatePaths('images/projects/proj-03', IMAGE_EXTENSIONS)],
+      'proj-04-souq7': [buildCandidatePaths('images/projects/proj-04', IMAGE_EXTENSIONS)],
+      'proj-05-rawi-tower': [buildCandidatePaths('images/projects/proj-05', IMAGE_EXTENSIONS)],
+      'proj-06-yanbu-housing': [buildCandidatePaths('images/projects/proj-06', IMAGE_EXTENSIONS)],
+      'proj-07-qassim-site': [buildCandidatePaths('images/projects/proj-07', IMAGE_EXTENSIONS)],
+      'proj-08-qassim-hall': [buildCandidatePaths('images/projects/proj-08', IMAGE_EXTENSIONS)],
+      'proj-09-uqu-housing': [buildCandidatePaths('images/projects/proj-09', IMAGE_EXTENSIONS)],
+      'proj-10-dema-projects': [buildCandidatePaths('images/projects/proj-10', IMAGE_EXTENSIONS)]
+    };
+
+    // Runtime registry so image fallbacks never depend on inline JSON strings in HTML attributes
+    const PROJECT_MEDIA_REGISTRY = {};
+
+    function registerMediaEntry(key, candidates, fallbackSrc) {
+      PROJECT_MEDIA_REGISTRY[key] = {
+        candidates: Array.isArray(candidates) ? candidates.filter(Boolean) : [candidates].filter(Boolean),
+        fallback: fallbackSrc || ''
+      };
+    }
+
+    function advanceMediaFallback(imgEl) {
+      if (!imgEl) return;
+      const key = imgEl.getAttribute('data-media-key');
+      const entry = key ? PROJECT_MEDIA_REGISTRY[key] : null;
+      const list = entry ? entry.candidates : [];
+      const fallbackSrc = entry ? entry.fallback : imgEl.getAttribute('data-fallback') || '';
+
+      let currentIdx = parseInt(imgEl.getAttribute('data-media-idx') || '0', 10);
+      if (Number.isNaN(currentIdx)) currentIdx = 0;
+
+      const nextIdx = currentIdx + 1;
+      if (nextIdx < list.length) {
+        imgEl.setAttribute('data-media-idx', String(nextIdx));
+        imgEl.src = list[nextIdx];
+      } else if (fallbackSrc && imgEl.getAttribute('data-fallback-applied') !== '1') {
+        imgEl.setAttribute('data-fallback-applied', '1');
+        imgEl.onerror = null;
+        imgEl.src = fallbackSrc;
+      } else {
+        imgEl.onerror = null;
+      }
+    }
+
+    function setImgWithCandidates(imgEl, candidates, fallbackSrc) {
+      if (!imgEl) return;
+      const list = Array.isArray(candidates)
+        ? candidates.filter(Boolean)
+        : [candidates].filter(Boolean);
+
+      if (!list.length) {
+        if (fallbackSrc) imgEl.src = fallbackSrc;
+        return;
+      }
+
+      let idx = 0;
+      imgEl.onerror = () => {
+        idx += 1;
+        if (idx < list.length) {
+          imgEl.src = list[idx];
+        } else if (fallbackSrc && imgEl.src !== fallbackSrc) {
+          imgEl.onerror = null;
+          imgEl.src = fallbackSrc;
+        }
+      };
+      imgEl.src = list[0];
+    }
+
+    // Clean, natural SVG-backed fallback imagery in dark navy tone when a file
+    // is not yet placed in `images/` or fails to load.
+    function createFieldPhotoFallback() {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
+          <defs>
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0b1830"/>
+              <stop offset="52%" stop-color="#172d52"/>
+              <stop offset="100%" stop-color="#070e1d"/>
+            </linearGradient>
+          </defs>
+          <rect width="600" height="800" fill="url(#skyGrad)"/>
+          <g opacity="0.16" stroke="#38bdf8" stroke-width="1">
+            <line x1="0" y1="160" x2="600" y2="160"/>
+            <line x1="0" y1="320" x2="600" y2="320"/>
+            <line x1="0" y1="480" x2="600" y2="480"/>
+            <line x1="150" y1="0" x2="150" y2="800"/>
+            <line x1="300" y1="0" x2="300" y2="800"/>
+            <line x1="450" y1="0" x2="450" y2="800"/>
+          </g>
+          <!-- Tower crane & site steel -->
+          <line x1="470" y1="75" x2="470" y2="540" stroke="#60a5fa" stroke-width="3" opacity="0.45"/>
+          <line x1="145" y1="135" x2="545" y2="135" stroke="#60a5fa" stroke-width="3" opacity="0.45"/>
+          <line x1="470" y1="75" x2="290" y2="135" stroke="#38bdf8" stroke-width="1.5" opacity="0.35"/>
+          <line x1="470" y1="75" x2="545" y2="135" stroke="#38bdf8" stroke-width="1.5" opacity="0.35"/>
+          <!-- Full-body engineer figure (hard hat, safety vest, jeans, safety shoes) -->
+          <path d="M 262 198 Q 300 172 338 198 Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+          <rect x="256" y="198" width="88" height="7" rx="3" fill="#cbd5e1"/>
+          <circle cx="300" cy="228" r="21" fill="#9c7a63"/>
+          <rect x="291" y="248" width="18" height="12" fill="#8b6b55"/>
+          <!-- Polo & high-vis safety vest -->
+          <path d="M 255 262 Q 300 255 345 262 L 355 430 L 245 430 Z" fill="#1e3a5f"/>
+          <path d="M 264 264 L 288 264 L 284 430 L 254 430 Z" fill="#84cc16" opacity="0.88"/>
+          <path d="M 312 264 L 336 264 L 346 430 L 316 430 Z" fill="#84cc16" opacity="0.88"/>
+          <line x1="256" y1="365" x2="344" y2="365" stroke="#e2e8f0" stroke-width="4" opacity="0.8"/>
+          <!-- Arms & hands -->
+          <line x1="255" y1="270" x2="228" y2="415" stroke="#1e3a5f" stroke-width="15" stroke-linecap="round"/>
+          <circle cx="227" cy="422" r="8" fill="#9c7a63"/>
+          <line x1="345" y1="270" x2="372" y2="415" stroke="#1e3a5f" stroke-width="15" stroke-linecap="round"/>
+          <circle cx="373" cy="422" r="8" fill="#9c7a63"/>
+          <!-- Trousers & safety shoes -->
+          <path d="M 255 430 L 296 430 L 288 640 L 260 640 Z" fill="#1e3a8a"/>
+          <path d="M 304 430 L 345 430 L 340 640 L 312 640 Z" fill="#1e3a8a"/>
+          <rect x="252" y="640" width="38" height="22" rx="6" fill="#0f172a" stroke="#475569" stroke-width="1.5"/>
+          <rect x="310" y="640" width="38" height="22" rx="6" fill="#0f172a" stroke="#475569" stroke-width="1.5"/>
+          <!-- Slab & starter bars -->
+          <polygon points="0,660 600,660 600,800 0,800" fill="#0c1931"/>
+          <line x1="0" y1="660" x2="600" y2="660" stroke="#38bdf8" stroke-width="2" opacity="0.5"/>
+          <text x="300" y="742" text-anchor="middle" fill="#60a5fa" font-size="15" font-family="Inter, sans-serif" letter-spacing="2">CONSTRUCTION SITE · KSA</text>
+        </svg>
+      `;
+      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg.trim())}`;
+    }
+
+    function createPortraitFallback() {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480">
+          <defs>
+            <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0d1b34"/>
+              <stop offset="100%" stop-color="#070f1e"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="480" fill="url(#bgGrad)"/>
+          <circle cx="200" cy="175" r="76" fill="#132647" stroke="#38bdf8" stroke-width="2"/>
+          <path d="M 85 430 C 95 320, 305 320, 315 430 Z" fill="#10203c" stroke="#254373" stroke-width="2"/>
+          <text x="200" y="458" text-anchor="middle" fill="#94a3b8" font-size="13" font-family="Inter, sans-serif" font-weight="600">MOHAMED EL-GOHARY · PMP</text>
+        </svg>
+      `;
+      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg.trim())}`;
+    }
+
+    // =========================================================================
+    // 2. Architectural / Engineering SVG Illustrations for All 10 Projects
+    // =========================================================================
+    function generateProjectSvg(index, labelAr, labelEn, currentLang) {
+      const rawText = currentLang === 'ar' ? labelAr : labelEn;
+      const safeLabel = String(rawText || '').replace(/[<>&"]/g, '');
+
+      const diagrams = [
+        // 0: Al-Hijra School Complex / University Campus
+        `<rect x="65" y="72" width="85" height="68" fill="none" stroke="#38bdf8" stroke-width="2"/>
+         <rect x="162" y="52" width="95" height="88" fill="none" stroke="#60a5fa" stroke-width="2"/>
+         <rect x="268" y="78" width="68" height="62" fill="none" stroke="#38bdf8" stroke-width="2"/>
+         <line x1="162" y1="82" x2="257" y2="82" stroke="#254373" stroke-width="1.2"/>
+         <line x1="162" y1="110" x2="257" y2="110" stroke="#254373" stroke-width="1.2"/>`,
+        // 1: Uhud Mountain Resort / Hospitality & Concrete
+        `<rect x="75" y="64" width="115" height="76" fill="none" stroke="#38bdf8" stroke-width="2"/>
+         <rect x="208" y="48" width="118" height="92" fill="none" stroke="#60a5fa" stroke-width="2"/>
+         <line x1="75" y1="96" x2="190" y2="96" stroke="#254373" stroke-width="1.2"/>
+         <line x1="208" y1="82" x2="326" y2="82" stroke="#254373" stroke-width="1.2"/>
+         <line x1="208" y1="112" x2="326" y2="112" stroke="#254373" stroke-width="1.2"/>`,
+        // 2: Oloum Sharia School Complex (4 Main Buildings + Site)
+        `<rect x="62" y="84" width="66" height="56" fill="none" stroke="#38bdf8" stroke-width="1.8"/>
+         <rect x="138" y="76" width="66" height="64" fill="none" stroke="#60a5fa" stroke-width="1.8"/>
+         <rect x="214" y="84" width="66" height="56" fill="none" stroke="#38bdf8" stroke-width="1.8"/>
+         <rect x="290" y="92" width="52" height="48" fill="none" stroke="#60a5fa" stroke-width="1.5"/>`,
+        // 3: SOUQ-7 Commercial Redevelopment (9 Commercial Buildings + Mosque)
+        `<rect x="70" y="86" width="260" height="54" fill="none" stroke="#38bdf8" stroke-width="2"/>
+         <rect x="86" y="102" width="44" height="38" fill="none" stroke="#60a5fa" stroke-width="1.4"/>
+         <rect x="144" y="102" width="44" height="38" fill="none" stroke="#60a5fa" stroke-width="1.4"/>
+         <rect x="202" y="102" width="44" height="38" fill="none" stroke="#60a5fa" stroke-width="1.4"/>
+         <rect x="260" y="102" width="54" height="38" fill="none" stroke="#60a5fa" stroke-width="1.4"/>
+         <line x1="65" y1="86" x2="335" y2="86" stroke="#60a5fa" stroke-width="2.2"/>`,
+        // 4: Al-Rawi Tower (Basement, Ground, Mezzanine, 12 Stories, Penthouse)
+        `<rect x="162" y="28" width="76" height="112" fill="none" stroke="#60a5fa" stroke-width="2"/>
+         <line x1="162" y1="50" x2="238" y2="50" stroke="#254373" stroke-width="1.2"/>
+         <line x1="162" y1="74" x2="238" y2="74" stroke="#254373" stroke-width="1.2"/>
+         <line x1="162" y1="98" x2="238" y2="98" stroke="#254373" stroke-width="1.2"/>
+         <line x1="162" y1="120" x2="238" y2="120" stroke="#254373" stroke-width="1.2"/>
+         <line x1="200" y1="28" x2="200" y2="140" stroke="#38bdf8" stroke-width="1.1"/>`,
+        // 5: Haii-Aziziah 1A Phase 4 Residential Buildings (Yanbu)
+        `<rect x="82" y="68" width="102" height="72" fill="none" stroke="#38bdf8" stroke-width="1.9"/>
+         <rect x="205" y="54" width="112" height="86" fill="none" stroke="#60a5fa" stroke-width="1.9"/>
+         <line x1="82" y1="104" x2="184" y2="104" stroke="#254373" stroke-width="1.2"/>
+         <line x1="205" y1="84" x2="317" y2="84" stroke="#254373" stroke-width="1.2"/>
+         <line x1="205" y1="112" x2="317" y2="112" stroke="#254373" stroke-width="1.2"/>`,
+        // 6: Qassim University Site Work of Sports Facilities
+        `<line x1="55" y1="118" x2="345" y2="118" stroke="#38bdf8" stroke-width="2"/>
+         <line x1="55" y1="129" x2="345" y2="129" stroke="#60a5fa" stroke-width="1.5" stroke-dasharray="6 4"/>
+         <rect x="95" y="96" width="38" height="22" fill="none" stroke="#60a5fa" stroke-width="1.5"/>
+         <rect x="265" y="96" width="38" height="22" fill="none" stroke="#60a5fa" stroke-width="1.5"/>
+         <circle cx="200" cy="118" r="7" fill="none" stroke="#60a5fa" stroke-width="1.5"/>`,
+        // 7: Qassim University Sports Hall (Large-Span & Precast)
+        `<path d="M 65 88 Q 200 32 335 88" fill="none" stroke="#60a5fa" stroke-width="2.2"/>
+         <line x1="95" y1="76" x2="95" y2="140" stroke="#254373" stroke-width="1.2"/>
+         <line x1="148" y1="62" x2="148" y2="140" stroke="#254373" stroke-width="1.2"/>
+         <line x1="200" y1="56" x2="200" y2="140" stroke="#254373" stroke-width="1.2"/>
+         <line x1="252" y1="62" x2="252" y2="140" stroke="#254373" stroke-width="1.2"/>
+         <line x1="305" y1="76" x2="305" y2="140" stroke="#254373" stroke-width="1.2"/>`,
+        // 8: Umm Al-Qura University Married Faculty Housing (Stage 3)
+        `<rect x="85" y="54" width="230" height="86" fill="none" stroke="#38bdf8" stroke-width="1.8"/>
+         <line x1="105" y1="74" x2="295" y2="74" stroke="#60a5fa" stroke-width="1.4" stroke-dasharray="5 3"/>
+         <line x1="105" y1="97" x2="295" y2="97" stroke="#60a5fa" stroke-width="1.4"/>
+         <line x1="105" y1="120" x2="295" y2="120" stroke="#60a5fa" stroke-width="1.4" stroke-dasharray="5 3"/>`,
+        // 9: Villas, Mosques & Warehouses Structural Engineering (DEMA)
+        `<polygon points="75,78 200,52 325,78" fill="none" stroke="#60a5fa" stroke-width="2"/>
+         <rect x="82" y="78" width="236" height="62" fill="none" stroke="#38bdf8" stroke-width="2"/>
+         <rect x="108" y="102" width="64" height="38" fill="none" stroke="#254373" stroke-width="1.4"/>
+         <rect x="228" y="102" width="64" height="38" fill="none" stroke="#254373" stroke-width="1.4"/>`
+      ];
+
+      const shape = diagrams[index % diagrams.length];
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 190" class="w-full h-44 object-cover bg-navySurface border-b border-navyBorder">
+          <defs>
+            <linearGradient id="projGrad${index}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0b1528"/>
+              <stop offset="100%" stop-color="#10203c"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="190" fill="url(#projGrad${index})"/>
+          <g opacity="0.22" stroke="#254373" stroke-width="0.8">
+            <line x1="0" y1="38" x2="400" y2="38"/>
+            <line x1="0" y1="76" x2="400" y2="76"/>
+            <line x1="0" y1="114" x2="400" y2="114"/>
+            <line x1="0" y1="152" x2="400" y2="152"/>
+            <line x1="80" y1="0" x2="80" y2="190"/>
+            <line x1="160" y1="0" x2="160" y2="190"/>
+            <line x1="240" y1="0" x2="240" y2="190"/>
+            <line x1="320" y1="0" x2="320" y2="190"/>
+          </g>
+          ${shape}
+          <line x1="45" y1="140" x2="355" y2="140" stroke="#60a5fa" stroke-width="2"/>
+          <text x="200" y="168" text-anchor="middle" fill="#94a3b8" font-size="10.5" font-family="Inter, IBM Plex Sans Arabic, sans-serif" font-weight="600">${safeLabel}</text>
+        </svg>
+      `;
+      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg.trim())}`;
+    }
+
+    // =========================================================================
+    // 3. All 10 Portfolio Projects Aligned with CV & Engineering Scope
+    // =========================================================================
+    const INITIAL_PROJECTS = [
+      {
+        id: 'proj-01-hijra-school',
+        title: {
+          ar: 'مجمع مدارس الهجرة — المدينة المنورة (أغسطس 2026 – الحالي)',
+          en: 'Al-Hijra School Complex — Al Madinah (Aug. 2026 – Current)'
+        },
+        location: {
+          ar: 'المدينة المنورة، المملكة العربية السعودية · شركة كناز المتحدة',
+          en: 'Al Madinah Al Munawwarah, KSA · KENAAZ United Company'
+        },
+        role: {
+          ar: 'مدير مشروع (Project Manager)',
+          en: 'Project Manager'
+        },
+        value: {
+          ar: 'مجمع تعليمي متعدد الأدوار · دورة حياة متكاملة',
+          en: 'Multi-Story Educational Complex · Full Lifecycle'
+        },
+        scope: {
+          ar: 'التخطيط، التنفيذ، التسليم، ضبط التكلفة، الجدولة والجودة (QA/QC)',
+          en: 'Planning, Execution, Handover, Cost Control, Schedule & QA/QC'
+        },
+        summary: {
+          ar: 'قيادة تسليم مجمع تعليمي متعدد الأدوار في المدينة المنورة من التخطيط حتى التنفيذ والتسليم.',
+          en: 'Leading end-to-end delivery of a multi-story educational complex in Madinah from planning to handover.'
+        },
+        details: {
+          ar: 'إدارة التسليم المتكامل لمجمع مدارس الهجرة متعدد الأدوار في المدينة المنورة مع شركة كناز المتحدة، ومتابعة اعتمادات العميل والاستشاري، ومؤشرات الجدول الزمني الأساسي، وضبط التكلفة، والالتزام بمعايير الجودة والسلامة (QA/QC).',
+          en: 'Leading end-to-end delivery of a multi-story educational complex in Al Madinah with KENAAZ United Company, managing client and consultant approvals, baseline schedule progress, cost control, and QA/QC compliance.'
+        },
+        svgTag: { ar: 'المدينة المنورة · مجمع مدارس الهجرة · إدارة مشروع', en: 'MADINAH · AL-HIJRA SCHOOL COMPLEX · PM' },
+        photos: [],
+        notes: ''
+      },
+      {
+        id: 'proj-02-uhud-resort',
+        title: {
+          ar: 'منتجع جبل أحد (منتجع روافد طيبة) — المدينة المنورة',
+          en: 'Uhud Mountain Resort (Rawafid Taibah Resort) — Al Madinah'
+        },
+        location: {
+          ar: 'المدينة المنورة، المملكة العربية السعودية · ديسمبر 2025 – يوليو 2026',
+          en: 'Al Madinah Al Munawwarah, KSA · Dec. 2025 – July 2026'
+        },
+        role: {
+          ar: 'مدير مشروع (Project Manager)',
+          en: 'Project Manager'
+        },
+        value: {
+          ar: 'منتجع سياحي وفندقي · خرسانات وتأسيسات كهروميكانيك',
+          en: 'Resort & Hospitality · Concrete & MEP First-Fix'
+        },
+        scope: {
+          ar: 'الخرسانات الإنشائية، بناء المنشآت، تأسيسات MEP، ضبط الجودة والتكلفة',
+          en: 'Structural Concrete, Building Construction, MEP Rough-In & Controls'
+        },
+        summary: {
+          ar: 'إدارة الأعمال الخرسانية والإنشائية والتأسيسات الكهروميكانيكية لمنتجع جبل أحد (روافد طيبة).',
+          en: 'Managed structural concrete, building works, and MEP rough-in/first-fix for Uhud Mountain Resort.'
+        },
+        details: {
+          ar: 'إدارة الأعمال الخرسانية الإنشائية وإنشاء المباني وتأسيسات الكهروميكانيك (Rough-in / First-fix) لمشروع منتجع جبل أحد (روافد طيبة) بالمدينة المنورة، مع تنسيق فرق الموقع والجداول والاعتمادات وضبط التكلفة والجودة والسلامة.',
+          en: 'Managed structural concrete works, building construction, and electromechanical rough-in/first-fix installations for Rawafid Taibah Resort in Madinah, coordinating site teams, schedules, approvals, cost control, and QA/QC.'
+        },
+        svgTag: { ar: 'المدينة المنورة · منتجع جبل أحد · خرسانات وMEP', en: 'MADINAH · UHUD MOUNTAIN RESORT · CONCRETE & MEP' },
+        photos: [],
+        notes: ''
+      },
+      {
+        id: 'proj-03-oloum-sharia',
+        title: {
+          ar: 'مجمع مدارس العلوم الشرعية — المدينة المنورة',
+          en: 'Oloum Sharia School Complex — Al Madinah'
+        },
+        location: {
+          ar: 'المدينة المنورة، المملكة العربية السعودية · مايو 2023 – أغسطس 2025',
+          en: 'Al Madinah Al Munawwarah, KSA · May 2023 – Aug. 2025'
+        },
+        role: {
+          ar: 'مدير إنشاءات (Construction Manager)',
+          en: 'Construction Manager'
+        },
+        value: {
+          ar: '4 مباني رئيسية + موقع عام وتنسيق موقع',
+          en: '4 Main Buildings + Site Infrastructure & Landscaping'
+        },
+        scope: {
+          ar: 'مدرسة بنين، مدرسة بنات، روضة، صالة رياضية، بنية تحتية وتنسيق موقع',
+          en: 'Boys School, Girls School, Nursery, Gym, Civil, Arch & MEP'
+        },
+        summary: {
+          ar: 'إدارة إنشاءات 4 مباني رئيسية (بنين، بنات، روضة، صالة رياضية) مع البنية التحتية وتنسيق الموقع.',
+          en: 'Managed construction across four main buildings (Boys, Girls, Nursery, Gym) plus site works.'
+        },
+        details: {
+          ar: 'إدارة أعمال الإنشاءات عبر أربعة مبانٍ رئيسية (مدرسة البنين، مدرسة البنات، الروضة، والصالة الرياضية) بالإضافة إلى البنية التحتية للموقع وتنسيق الحدائق، وتنسيق الأعمال المدنية والمعمارية والكهروميكانيكية والمقاولين.',
+          en: 'Managed construction across Boys School, Girls School, Nursery, and Gym plus site infrastructure and landscaping, coordinating civil, architectural, and MEP scopes, manpower, subcontractors, and consultant handovers.'
+        },
+        svgTag: { ar: 'المدينة المنورة · مجمع العلوم الشرعية · 4 مبانٍ', en: 'MADINAH · OLOUM SHARIA COMPLEX · 4 BUILDINGS' },
+        photos: [],
+        notes: ''
+      },
+      {
+        id: 'proj-04-souq7',
+        title: {
+          ar: 'مشروع إعادة تطوير سوق كيلو 7 (SOUQ-7) — جدة',
+          en: 'Kilo 7 Market Re-Development Project (SOUQ-7) — Jeddah'
+        },
+        location: {
+          ar: 'جدة، المملكة العربية السعودية · يناير 2021 – مايو 2023',
+          en: 'Jeddah, Saudi Arabia · Jan. 2021 – May 2023'
+        },
+        role: {
+          ar: 'مدير مشروع (Project Manager)',
+          en: 'Project Manager'
+        },
+        value: {
+          ar: '~52,425,382.8 ريال · 23,562.72 م² · 9 مبانٍ + مسجد',
+          en: '~52.43M SAR · 23,562.72 sq.m · 9 Buildings + Mosque'
+        },
+        scope: {
+          ar: 'التصميم والتنفيذ، إنشائي، كهروميكانيك، تشطيبات، ميزانيات واعتمادات',
+          en: 'Design & Execution, Structural, MEP, Finishes & Budget Control'
+        },
+        summary: {
+          ar: 'قيادة التصميم والتنفيذ لـ 9 مبانٍ تجارية/خدمية ومسجد في مشروع سوق 7 بجدة.',
+          en: 'Led design and execution across 9 commercial/service buildings and a mosque in SOUQ-7 Jeddah.'
+        },
+        details: {
+          ar: 'قيادة أعمال التصميم والتنفيذ عبر 9 مبانٍ تجارية وخدمية ومسجد في مشروع سوق كيلو 7 بجدة، شاملة الأعمال الإنشائية والكهروميكانيكية والتشطيبات وضبط الميزانية وتقارير الإنجاز وأداء المقاولين والاعتمادات النظامية والاستشارية.',
+          en: 'Led design and execution across 9 commercial/service buildings and a mosque in Jeddah SOUQ-7, covering structural, MEP, and finishing works, budget control, progress reporting, subcontractor management, and approvals.'
+        },
+        svgTag: { ar: 'جدة · سوق 7 · 9 مبانٍ تجارية ومسجد', en: 'JEDDAH · SOUQ-7 · 9 COMMERCIAL BLDGS & MOSQUE' },
+        photos: [],
+        notes: ''
+      },
+      {
+        id: 'proj-05-rawi-tower',
+        title: {
+          ar: 'استكمال إنشاء برج الراوي — جدة',
+          en: 'Construction of Al-Rawi Tower (Continuation) — Jeddah'
+        },
+        location: {
+          ar: 'جدة، المملكة العربية السعودية · سبتمبر 2020 – يناير 2021',
+          en: 'Jeddah, Saudi Arabia · Sep. 2020 – Jan. 2021'
+        },
+        role: {
+          ar: 'مدير مشروع (Project Manager)',
+          en: 'Project Manager'
+        },
+        value: {
+          ar: 'قبو + أرضي + ميزانين + 12 طابقاً + ملحق علوي',
+          en: 'Basement + Ground + Mezzanine + 12 Stories + Penthouse'
+        },
+        scope: {
+          ar: 'استكمال الخرسانات الإنشائية للأدوار الخمسة العلوية، الجودة والسلامة',
+          en: 'Upper 5 Stories Concrete Continuation, Quality & Safety'
+        },
+        summary: {
+          ar: 'إدارة استكمال الخرسانات للأدوار الخمسة العلوية في برج الراوي بجدة.',
+          en: 'Managed concrete structural continuation for the upper five stories of Al-Rawi Tower in Jeddah.'
+        },
+        details: {
+          ar: 'إدارة استكمال الهيكل الخرساني للأدوار الخمسة العلوية لمبنى مكون من قبو ودور أرضي وميزانين و12 طابقاً وملحق علوي في جدة، مع الحفاظ على عمليات الصب الآمنة ومعايير الجودة والجدول الزمني.',
+          en: 'Managed concrete structural continuation for the upper five stories of a building comprising basement, ground, mezzanine, 12 stories, and penthouse in Jeddah with safe high-rise operations, quality, and milestone control.'
+        },
+        svgTag: { ar: 'جدة · برج الراوي · خرسانات أدوار عليا', en: 'JEDDAH · AL-RAWI TOWER · STRUCTURAL CONCRETE' },
+        photos: [],
+        notes: ''
+      },
+      {
+        id: 'proj-06-yanbu-housing',
+        title: {
+          ar: 'إسكان حي العزيزية 1A (المرحلة 4) — مدينة ينبع الصناعية',
+          en: 'Housing in Haii-Aziziah 1A (Phase 4) — Yanbu Industrial City'
+        },
+        location: {
+          ar: 'مدينة ينبع الصناعية، السعودية · أبريل 2018 – سبتمبر 2020',
+          en: 'Yanbu Industrial City, KSA · April 2018 – Sep. 2020'
+        },
+        role: {
+          ar: 'مدير إنشاءات (Construction Manager)',
+          en: 'Construction Manager'
+        },
+        value: {
+          ar: '94,000,000 ريال · 10 عمائر سكنية · إشراف الهيئة الملكية',
+          en: '94,000,000 SAR · 10 Residential Buildings · Royal Commission'
+        },
+        scope: {
+          ar: 'تنفيذ سريع (Fast-Track)، ضبط الجودة (QA/QC)، السلامة وتعويض الجدول',
+          en: 'Fast-Track Construction, QA/QC, Safety & Schedule Recovery'
+        },
+        summary: {
+          ar: 'قيادة التنفيذ السريع لـ 10 عمائر سكنية في ينبع الصناعية تحت إشراف الهيئة الملكية.',
+          en: 'Spearheaded fast-track construction of 10 residential buildings in Yanbu under Royal Commission.'
+        },
+        details: {
+          ar: 'قيادة التنفيذ السريع لإنشاء 10 عمائر سكنية في حي العزيزية 1A (المرحلة 4) بمدينة ينبع الصناعية تحت إشراف الهيئة الملكية، مع تطبيق معايير السلامة وضبط الجودة وخطط تعويض الجدول الزمني وتقارير الإنجاز.',
+          en: 'Spearheaded fast-track construction of 10 residential buildings in Haii-Aziziah 1A Phase 4 in Yanbu Industrial City under Royal Commission supervision, enforcing safety, QA/QC, schedule recovery, and progress reporting.'
+        },
+        svgTag: { ar: 'ينبع الصناعية · 10 عمائر سكنية · الهيئة الملكية', en: 'YANBU · HAII-AZIZIAH 1A · 10 RESIDENTIAL BLDGS' },
+        photos: [],
+        notes: ''
+      },
+      {
+        id: 'proj-07-qassim-site',
+        title: {
+          ar: 'أعمال الموقع العام للمنشآت الرياضية — جامعة القصيم',
+          en: 'Site Work of Sports Facilities — Qassim University'
+        },
+        location: {
+          ar: 'القصيم، المملكة العربية السعودية · أبريل 2017 – أبريل 2018',
+          en: 'Qassim, Saudi Arabia · April 2017 – April 2018'
+        },
+        role: {
+          ar: 'مدير مشروع (Project Manager)',
+          en: 'Project Manager'
+        },
+        value: {
+          ar: '24,733,303.35 ريال · بنية تحتية وملاعب وساحات وخزانات',
+          en: '24,733,303.35 SAR · Infrastructure, Courts, Hard/Softscape & Tanks'
+        },
+        scope: {
+          ar: 'ملاعب خارجية، تبليط وتنسيق موقع، خزانات أرضية، نوافير وحصر كميات',
+          en: 'Outdoor Courts, Hard/Softscape, Underground Tanks, Fountains & QS'
+        },
+        summary: {
+          ar: 'تنفيذ البنية التحتية والملاعب الخارجية وتنسيق الموقع والخزانات والنوافير بجامعة القصيم.',
+          en: 'Executed site infrastructure, outdoor courts, landscaping, underground tanks, and fountains at Qassim Univ.'
+        },
+        details: {
+          ar: 'تنفيذ أعمال البنية التحتية للموقع والملاعب الرياضية الخارجية وأعمال الهاردسكيب (التبليط والتكسية) والسوفتسكيب (المسطحات الخضراء والتشجير) وخزانات المياه الأرضية والنوافير بجامعة القصيم، مع إدارة المقاولين واعتماد المواد وحصر الكميات.',
+          en: 'Executed site infrastructure, outdoor sports courts, hardscape, softscape/landscaping, underground water tanks, and fountains at Qassim University, coordinating subcontractors, material approvals, QS, and progress reviews.'
+        },
+        svgTag: { ar: 'القصيم · موقع المنشآت الرياضية · بنية تحتية وملاعب', en: 'QASSIM · SPORTS FACILITIES SITE WORK · INFRASTRUCTURE' },
+        photos: [],
+        notes: ''
+      },
+      {
+        id: 'proj-08-qassim-hall',
+        title: {
+          ar: 'الصالة الرياضية المغطاة — جامعة القصيم',
+          en: 'Sports Hall — Qassim University'
+        },
+        location: {
+          ar: 'القصيم، المملكة العربية السعودية · مايو 2011 – أبريل 2017',
+          en: 'Qassim, Saudi Arabia · May 2011 – April 2017'
+        },
+        role: {
+          ar: 'مهندس موقع (Site Engineer)',
+          en: 'Site Engineer'
+        },
+        value: {
+          ar: '73,185,652.5 ريال · صالة متعددة الملاعب ومدرجات مسبقة الإجهاد',
+          en: '73,185,652.5 SAR · Multi-Court Hall & Precast Bleachers'
+        },
+        scope: {
+          ar: 'مسبح، مطعم، صالة بولنج وألعاب، لياقة، إدارة، مدني ومعماري وQA/QC',
+          en: 'Pool, Restaurant, Bowling/Games, Gym, Admin, Civil/Arch & QA/QC'
+        },
+        summary: {
+          ar: 'الإشراف على تنفيذ الصالة الرياضية متعددة الملاعب والمسبح والمرافق الملحقة بجامعة القصيم.',
+          en: 'Supervised execution of multi-court sports hall with precast bleachers, pool, gym, and admin facilities.'
+        },
+        details: {
+          ar: 'الإشراف على تنفيذ صالة رياضية مغطاة متعددة الملاعب بمدرجات خرسانية مسبقة الصب ومسبقة الإجهاد، مع المسبح والمطعم وصالة البولنج والألعاب وصالة اللياقة والمبنى الإداري، ومتابعة الأعمال المدنية والمعمارية وفحوصات الجودة ومخططات التنفيذ والمستخلصات وحصر الكميات.',
+          en: 'Supervised execution of an indoor multi-court sports hall with precast pre-stressed bleachers, swimming pool, restaurant, bowling/games hall, gym, and administration building, overseeing civil/architectural works, QA/QC, shop/survey drawings, interim payments, and QS.'
+        },
+        svgTag: { ar: 'القصيم · الصالة الرياضية · صالة ومسبح ومدرجات', en: 'QASSIM · SPORTS HALL · PRECAST & MULTI-FACILITY' },
+        photos: [],
+        notes: ''
+      },
+      {
+        id: 'proj-09-uqu-housing',
+        title: {
+          ar: 'إسكان أعضاء هيئة التدريس المتزوجين (المرحلة 3) — جامعة أم القرى',
+          en: 'Married Faculty Housing (Stage 3) — Umm Al-Qura University'
+        },
+        location: {
+          ar: 'مكة المكرمة، المملكة العربية السعودية · أبريل 2010 – أبريل 2011',
+          en: 'Makkah, Saudi Arabia · April 2010 – April 2011'
+        },
+        role: {
+          ar: 'مهندس مكتب فني إنشائي (Structural Technical Office Engineer)',
+          en: 'Structural Technical Office Engineer'
+        },
+        value: {
+          ar: 'المرحلة الثالثة · حسابات إنشائية ومخططات تنفيذ وحصر كميات',
+          en: 'Stage 3 · Structural Calculations, Shop/Survey Drawings & QS'
+        },
+        scope: {
+          ar: 'التصميم الإنشائي، مخططات التنفيذ (Shop Drawings)، المساحة وحصر الكميات',
+          en: 'Structural Design Calculations, Shop Drawings, Survey Drawings & QS'
+        },
+        summary: {
+          ar: 'إعداد الحسابات الإنشائية ومخططات التنفيذ والمساحة وحصر الكميات للمرحلة الثالثة بجامعة أم القرى.',
+          en: 'Prepared structural calculations, shop/survey drawings, and QS for Umm Al-Qura University Stage 3.'
+        },
+        details: {
+          ar: 'إعداد الحسابات التصميمية الإنشائية ومخططات التنفيذ الإنشائية ومخططات المساحة وحصر الكميات لمشروع إسكان أعضاء هيئة التدريس المتزوجين (المرحلة 3) بجامعة أم القرى في مكة المكرمة مع شركة رابعة للمقاولات.',
+          en: 'Prepared structural design calculations, structural shop drawings, survey drawings, and quantity surveying for Married Faculty Housing Stage 3 at Umm Al-Qura University in Makkah with RABIA Construction Company.'
+        },
+        svgTag: { ar: 'مكة المكرمة · إسكان جامعة أم القرى · مكتب فني', en: 'MAKKAH · UQU FACULTY HOUSING · TECHNICAL OFFICE' },
+        photos: [],
+        notes: ''
+      },
+      {
+        id: 'proj-10-dema-projects',
+        title: {
+          ar: 'مشاريع الفلل والمساجد والمستودعات — مدينة 6 أكتوبر',
+          en: 'Villas, Mosques & Warehouses Projects — 6th of October City'
+        },
+        location: {
+          ar: 'مدينة 6 أكتوبر، مصر · أغسطس 2009 – مارس 2010',
+          en: '6th of October City, Egypt · Aug. 2009 – March 2010'
+        },
+        role: {
+          ar: 'مهندس مصمم إنشائي (Structural Designer Engineer)',
+          en: 'Structural Designer Engineer'
+        },
+        value: {
+          ar: 'فلل سكنية، مساجد ومستودعات صناعية · تصميم ومخططات وحصر',
+          en: 'Residential Villas, Mosques & Warehouses · Design, Shop Dwgs & QS'
+        },
+        scope: {
+          ar: 'التصميم الإنشائي، مخططات التنفيذ وحصر الكميات (DEMA Contracting)',
+          en: 'Structural Designs, Shop Drawings & Quantity Surveying Estimates'
+        },
+        summary: {
+          ar: 'إعداد التصاميم الإنشائية ومخططات التنفيذ وحصر الكميات للفلل والمساجد والمستودعات.',
+          en: 'Prepared structural designs, shop drawings, and QS estimates for villas, mosques, and warehouses.'
+        },
+        details: {
+          ar: 'إعداد التصاميم الإنشائية ومخططات التنفيذ وتقديرات حصر الكميات لمشاريع الفلل السكنية والمساجد والمستودعات مع شركة ديما للمقاولات في مدينة 6 أكتوبر بمصر.',
+          en: 'Prepared structural designs, shop drawings, and quantity surveying estimates for residential villas, mosques, and industrial warehouses with DEMA Contracting Company in 6th of October City, Egypt.'
+        },
+        svgTag: { ar: '6 أكتوبر · فلل ومساجد ومستودعات · تصميم إنشائي', en: '6TH OF OCTOBER · VILLAS, MOSQUES & WAREHOUSES' },
+        photos: [],
+        notes: ''
+      }
+    ];
+
+    const RESUME_CONTENT = {
+      ar: {
+        profileName: 'محمد السيد الجوهري، PMP',
+        profileHeadline: 'مدير مشاريع معتمد PMP | مهندس مدني (بكالوريوس) | عضو الهيئة السعودية للمهندسين',
+        profileSummary: 'مدير مشاريع معتمد PMP ومهندس مدني بخبرة تزيد عن 17 عاماً في قيادة مشاريع المباني والمنتجعات السياحية والتعليمية والتجارية والسكنية والرياضية والبنية التحتية في المملكة العربية السعودية ومصر، عبر كامل دورة حياة المشروع من التقدير والتخطيط والتوريد حتى التنفيذ وضبط الجودة والتكلفة والتسليم النهائي.',
+        badges: [
+          'PMP معتمد · رقم 3644154 (حتى سبتمبر 2029)',
+          'الهيئة السعودية للمهندسين · عضوية سارية رقم 134865',
+          'بكالوريوس الهندسة المدنية · جامعة طنطا (2009)'
+        ],
+        creds: [
+          'شهادة إدارة المشاريع الاحترافية PMP — رقم الاعتماد: 3644154 (سارية حتى سبتمبر 2029)',
+          'عضوية الهيئة السعودية للمهندسين (SCE) — عضوية سارية ومجددة باستمرار، رقم: 134865',
+          'دورة إعداد PMP (الإصدارات الخامس والسادس والسابع)',
+          'Generative AI Overview for Project Managers (PMI، يوليو 2025)',
+          'القيادة والإدارة الاستراتيجية وHR Mastery',
+          'برامج السلامة والإسعافات الأولية الأساسية'
+        ],
+        edu: [
+          'بكالوريوس الهندسة المدنية — كلية الهندسة، جامعة طنطا (يوليو 2009) · التقدير العام: جيد · مشروع التخرج: تصميم المنشآت الخرسانية المسلحة (امتياز)',
+          'الكفاءات الأساسية: إدارة دورة حياة المشاريع والإنشاءات، ضبط التكلفة والميزانيات والتقدير وحصر الكميات، ضمان وضبط الجودة (QA/QC) والإشراف الموقعي، الأعمال المدنية والتشطيبات والتوريدات وتنسيق المقاولين',
+          'البرامج واللغات: إجادة AutoCAD وMS Office (Word, Excel, PowerPoint)، معرفة أساسية بـ Primavera P6 وSAP2000، شهادة ICDL، إجادة اللغة الإنجليزية واللغة العربية (اللغة الأم)',
+          'بيانات إضافية: تاريخ الميلاد 28 يوليو 1986، متزوج، الجنسية مصرية، الإقامة في السعودية، رخصة قيادة سارية'
+        ],
+        exp: [
+          {
+            period: 'أغسطس 2026 – الحالي',
+            role: 'مدير مشروع — مجمع مدارس الهجرة',
+            org: 'شركة كناز المتحدة · المدينة المنورة، السعودية',
+            bullets: [
+              'قيادة التسليم المتكامل لمجمع تعليمي متعدد الأدوار من مرحلة التخطيط حتى التنفيذ والتسليم.',
+              'إدارة التواصل مع العميل والاستشاري والاعتمادات ومتابعة خط الأساس للجدول الزمني وضبط التكلفة والالتزام بالجودة (QA/QC).'
+            ]
+          },
+          {
+            period: 'ديسمبر 2025 – يوليو 2026',
+            role: 'مدير مشروع — منتجع جبل أحد (منتجع روافد طيبة)',
+            org: 'شركة كناز المتحدة · المدينة المنورة، السعودية',
+            bullets: [
+              'إدارة الأعمال الخرسانية الإنشائية وإنشاء المباني وتأسيسات الكهروميكانيك الأولية (Rough-in / First-fix) لمشروع المنتجع.',
+              'تنسيق فرق الموقع والجداول الزمنية واعتمادات العميل والاستشاري وضبط التكلفة والالتزام بمعايير الجودة والسلامة.'
+            ]
+          },
+          {
+            period: 'مايو 2023 – أغسطس 2025',
+            role: 'مدير إنشاءات — مجمع مدارس العلوم الشرعية',
+            org: 'شركة كناز المتحدة · المدينة المنورة، السعودية',
+            bullets: [
+              'إدارة الإنشاءات عبر أربعة مبانٍ رئيسية (مدرسة البنين، مدرسة البنات، الروضة، والصالة الرياضية) بالإضافة إلى البنية التحتية وتنسيق الموقع.',
+              'تنسيق النطاقات المدنية والمعمارية والكهروميكانيكية ومتابعة العمالة والمقاولين وضمان التسليم المنظم للاستشاري.'
+            ]
+          },
+          {
+            period: 'يناير 2021 – مايو 2023',
+            role: 'مدير مشروع — مشروع إعادة تطوير سوق كيلو 7 (SOUQ-7)',
+            org: 'شركة كناز المتحدة · جدة، السعودية',
+            bullets: [
+              'قيادة التصميم والتنفيذ عبر 9 مبانٍ تجارية/خدمية ومسجد شاملة الأعمال الإنشائية والكهروميكانيكية والتشطيبات.',
+              'ضبط ميزانيات المشروع وتقارير الإنجاز وأداء المقاولين والاعتمادات النظامية والاستشارية.'
+            ]
+          },
+          {
+            period: 'سبتمبر 2020 – يناير 2021',
+            role: 'مدير مشروع — استكمال إنشاء برج الراوي',
+            org: 'شركة كناز المتحدة · جدة، السعودية',
+            bullets: [
+              'إدارة استكمال الهيكل الخرساني للأدوار الخمسة العلوية لمبنى مكون من قبو ودور أرضي وميزانين و12 طابقاً وملحق علوي.',
+              'الحفاظ على عمليات الصب الآمنة ومواصفات الجودة ومعالم الجدول الزمني.'
+            ]
+          },
+          {
+            period: 'أبريل 2018 – سبتمبر 2020',
+            role: 'مدير إنشاءات — إسكان حي العزيزية 1A (المرحلة 4)',
+            org: 'شركة كناز المتحدة · مدينة ينبع الصناعية، السعودية',
+            bullets: [
+              'قيادة التنفيذ السريع لإنشاء 10 عمائر سكنية تحت إشراف الهيئة الملكية.',
+              'تطبيق معايير صارمة للسلامة وضبط الجودة (QA/QC) واستعادة الجدول الزمني وتقارير الإنجاز عبر حزم الموقع.'
+            ]
+          },
+          {
+            period: 'أبريل 2017 – أبريل 2018',
+            role: 'مدير مشروع — أعمال الموقع العام للمنشآت الرياضية، جامعة القصيم',
+            org: 'شركة كناز المتحدة · القصيم، السعودية',
+            bullets: [
+              'تنفيذ البنية التحتية للموقع والملاعب الرياضية الخارجية والهاردسكيب والسوفتسكيب وخزانات المياه الأرضية والنوافير.',
+              'تنسيق المقاولين واعتمادات المواد وحصر الكميات ومراجعات الإنجاز مع العميل والاستشاري.'
+            ]
+          },
+          {
+            period: 'مايو 2011 – أبريل 2017',
+            role: 'مهندس موقع — الصالة الرياضية، جامعة القصيم',
+            org: 'شركة كناز المتحدة · القصيم، السعودية',
+            bullets: [
+              'الإشراف على تنفيذ صالة رياضية مغطاة متعددة الملاعب بمدرجات مسبقة الصب ومسبقة الإجهاد ومسبح ومطعم وبولنج ولياقة وإدارة.',
+              'متابعة الأنشطة المدنية والمعمارية وفحوصات الجودة ومخططات التنفيذ والمساحة والمستخلصات وحصر الكميات.'
+            ]
+          },
+          {
+            period: 'أبريل 2010 – أبريل 2011',
+            role: 'مهندس مكتب فني إنشائي — إسكان أعضاء هيئة التدريس المتزوجين (المرحلة 3)، جامعة أم القرى',
+            org: 'شركة رابعة للمقاولات · مكة المكرمة، السعودية',
+            bullets: [
+              'إعداد الحسابات التصميمية الإنشائية ومخططات التنفيذ ومخططات المساحة وحصر الكميات للمرحلة الثالثة.'
+            ]
+          },
+          {
+            period: 'أغسطس 2009 – مارس 2010',
+            role: 'مهندس مصمم إنشائي — مشاريع الفلل والمساجد والمستودعات',
+            org: 'شركة ديما للمقاولات · مدينة 6 أكتوبر، مصر',
+            bullets: [
+              'إعداد التصاميم الإنشائية ومخططات التنفيذ وتقديرات حصر الكميات للفلل السكنية والمساجد والمستودعات.'
+            ]
+          }
+        ]
+      },
+      en: {
+        profileName: 'Mohamed El-Sayed El-Gohary, PMP',
+        profileHeadline: 'PMP-Certified Project Manager | Civil Engineer (B.Sc.) | Saudi Council of Engineers Member',
+        profileSummary: 'PMP-certified Project Manager and Civil Engineer with 17+ years of progressive leadership across building, hospitality/resort, educational, commercial, residential, sports, and infrastructure projects in Saudi Arabia and Egypt, managing the full project lifecycle from estimation, planning, and procurement to execution, QA/QC, cost control, and final handover.',
+        badges: [
+          'PMP Certified · ID: 3644154 (Valid until Sep. 2029)',
+          'Saudi Council of Engineers · Active Member (ID: 134865)',
+          'B.Sc. Civil Engineering · Tanta University (2009)'
+        ],
+        creds: [
+          'PMP® Certified — Credential ID: 3644154 (Valid until September 2029)',
+          'Saudi Council of Engineers (SCE) — Continuously Renewed Active Membership (ID: 134865)',
+          'PMP Preparation Course (5th, 6th & 7th Editions)',
+          'Generative AI Overview for Project Managers (PMI, July 2025)',
+          'Leadership Skills, Strategic Management & HR Mastery',
+          'Safety Program Training & Basic First Aid Skills'
+        ],
+        edu: [
+          'B.Sc. in Civil Engineering — Faculty of Engineering, Tanta University, Egypt (July 2009) · General Grade: Good · Graduation Project: Design of Reinforced Concrete Structures (Grade: Excellent)',
+          'Core Competencies: Full Lifecycle Project & Construction Management, Cost Control, Budgeting, Estimation & Quantity Surveying, QA/QC & Site Supervision, Civil Works, Finishing, Procurement & Subcontractor Coordination',
+          'Software & Languages: Proficient in AutoCAD & MS Office (Word, Excel, PowerPoint); Foundational Primavera P6 & SAP2000; ICDL Certified; Fluent in English & Arabic (Native)',
+          'Additional Info: DOB 28 July 1986, Married, Egyptian Nationality, KSA Residence, Valid Driving License'
+        ],
+        exp: [
+          {
+            period: 'Aug. 2026 – Current',
+            role: 'Project Manager — Al-Hijra School Complex',
+            org: 'KENAAZ United Company · Al Madinah Al Munawwarah, KSA',
+            bullets: [
+              'Leading end-to-end delivery of a multi-story educational complex from planning through execution and handover.',
+              'Managing client and consultant communications, approvals, schedule baseline progress, cost control, and QA/QC compliance.'
+            ]
+          },
+          {
+            period: 'Dec. 2025 – July 2026',
+            role: 'Project Manager — Uhud Mountain Resort (Rawafid Taibah Resort)',
+            org: 'KENAAZ United Company · Al Madinah Al Munawwarah, KSA',
+            bullets: [
+              'Managed structural concrete works, building construction, and electromechanical rough-in/first-fix installations for the resort project.',
+              'Coordinated site teams, schedules, client/consultant approvals, cost control, and quality/safety compliance.'
+            ]
+          },
+          {
+            period: 'May 2023 – Aug. 2025',
+            role: 'Construction Manager — Oloum Sharia School Complex',
+            org: 'KENAAZ United Company · Al Madinah Al Munawwarah, KSA',
+            bullets: [
+              'Managed construction across four main buildings (Boys School, Girls School, Nursery, and Gym) plus site infrastructure and landscaping.',
+              'Coordinated civil, architectural, and MEP scopes, monitored manpower and subcontractors, and ensured systematic consultant handovers.'
+            ]
+          },
+          {
+            period: 'Jan. 2021 – May 2023',
+            role: 'Project Manager — Kilo 7 Market Re-development Project (SOUQ-7)',
+            org: 'KENAAZ United Company · Jeddah, KSA',
+            bullets: [
+              'Led design and execution across 9 commercial/service buildings and a mosque, covering structural, electromechanical, and finishing works.',
+              'Controlled project budgets, progress reporting, subcontractor performance, and regulatory/consultant approvals.'
+            ]
+          },
+          {
+            period: 'Sep. 2020 – Jan. 2021',
+            role: 'Project Manager — Construction of Al-Rawi Tower (Continuation)',
+            org: 'KENAAZ United Company · Jeddah, KSA',
+            bullets: [
+              'Managed concrete structural continuation for the upper five stories of a building comprising basement, ground, mezzanine, 12 stories, and penthouse.',
+              'Maintained safe high-rise concrete operations, quality specifications, and schedule milestones.'
+            ]
+          },
+          {
+            period: 'April 2018 – Sep. 2020',
+            role: 'Construction Manager — Housing in Haii-Aziziah 1A (Phase 4)',
+            org: 'KENAAZ United Company · Yanbu Industrial City, KSA',
+            bullets: [
+              'Spearheaded fast-track construction of 10 residential buildings under the supervision of the Royal Commission.',
+              'Enforced strict safety, QA/QC, schedule recovery, and progress reporting standards across all site packages.'
+            ]
+          },
+          {
+            period: 'April 2017 – April 2018',
+            role: 'Project Manager — Site Work of Sports Facilities, Qassim University',
+            org: 'KENAAZ United Company · Qassim, KSA',
+            bullets: [
+              'Executed site infrastructure, outdoor sports courts, hardscape, softscape/landscaping, underground water tanks, and fountains.',
+              'Coordinated subcontractors, material approvals, quantity surveying, and client/consultant progress reviews.'
+            ]
+          },
+          {
+            period: 'May 2011 – April 2017',
+            role: 'Site Engineer — Sports Hall, Qassim University',
+            org: 'KENAAZ United Company · Qassim, KSA',
+            bullets: [
+              'Supervised execution of an indoor multi-court sports hall with precast pre-stressed bleachers, pool, restaurant, bowling, gym, and admin building.',
+              'Oversaw civil and architectural activities, QA/QC inspections, shop/survey drawings, interim payments, and quantity surveying.'
+            ]
+          },
+          {
+            period: 'April 2010 – April 2011',
+            role: 'Structural Technical Office Engineer — Married Faculty Housing (Stage 3), Umm Al-Qura University',
+            org: 'RABIA Construction Company · Makkah, KSA',
+            bullets: [
+              'Prepared structural design calculations, structural shop drawings, survey drawings, and quantity surveying for Stage-3 housing.'
+            ]
+          },
+          {
+            period: 'Aug. 2009 – March 2010',
+            role: 'Structural Designer Engineer — Villas, Mosques & Warehouses Projects',
+            org: 'DEMA Contracting Company · 6th of October City, Egypt',
+            bullets: [
+              'Prepared structural designs, shop drawings, and quantity surveying estimates for residential villas, mosques, and industrial warehouses.'
+            ]
+          }
+        ]
+      }
+    };
+
+    const LABELS = {
+      ar: {
+        brandName: 'محمد السيد الجوهري',
+        langBtn: 'English',
+        nav_about: 'About',
+        nav_resume: 'Resume',
+        nav_portfolio: 'Portfolio',
+        nav_contact: 'Contact',
+        summary_label: 'الملخص — Summary',
+        heroTitle: 'محمد السيد الجوهري، PMP',
+        heroRoleLine: 'مدير مشاريع معتمد PMP · مهندس مدني (بكالوريوس) · عضو الهيئة السعودية للمهندسين',
+        summaryText: 'مهندس مدني ومدير مشاريع معتمد PMP بخبرة تتجاوز 17 عاماً في قيادة دورة حياة المشاريع الإنشائية والسكنية والتعليمية والسياحية والتجارية والرياضية والبنية التحتية في المملكة العربية السعودية ومصر، من التقدير والتخطيط والتوريد حتى التنفيذ وضبط الجودة والتكلفة والتسليم النهائي.',
+        about_label: 'نبذة — About',
+        aboutText: 'مقيم في المدينة المنورة وينبع بالمملكة العربية السعودية، بخبرة عملية في المكتب الفني والتنفيذ الميداني وإدارة المقاولين واعتمادات الاستشاريين والجهات الإشرافية (رقم اعتماد PMP: 3644154 ساري حتى سبتمبر 2029، وعضوية الهيئة السعودية للمهندسين السارية رقم: 134865).',
+        card_resume_hint: 'الخبرات والاعتمادات والتعليم',
+        card_portfolio_hint: '10 مشاريع وتفاصيلها الكاملة',
+        card_contact_hint: 'الهاتف، واتساب، البريد وLinkedIn',
+        fieldBadgeLabel: 'تنفيذ موقعي · السعودية',
+        fieldBadgeSub: 'إدارة التنفيذ والإشراف الإنشائي الميداني',
+        btn_replace_field: 'تغيير الصورة',
+        btn_replace_portrait: 'تحديث الصورة الشخصية',
+        resume_heading: 'السيرة الذاتية — Curriculum Vitae',
+        btn_download_cv: 'Download CV',
+        btn_update_cv: 'تحديث ملف CV',
+        res_creds_title: 'الاعتمادات والعضويات والدورات',
+        res_edu_title: 'التعليم والمهارات والبيانات الأساسية',
+        res_exp_title: 'الخبرات العملية (17+ عاماً · المملكة العربية السعودية ومصر)',
+        portfolio_heading: 'المشاريع المختارة (10 مشاريع)',
+        portfolioIntro: 'نبذة مختصرة عن 10 مشاريع نفذتها أو شاركت في قيادتها في المملكة العربية السعودية ومصر. اضغط على اسم المشروع أو زر التفاصيل لعرض المواصفات الكاملة وإضافة صور وملاحظات خاصة بكل مشروع.',
+        btn_reset_saved: 'استعادة البيانات المحفوظة',
+        btn_details: 'التفاصيل ←',
+        contact_heading: 'بيانات التواصل المباشر',
+        contact_phone_title: 'الهاتف والواتساب',
+        lbl_phone_personal: 'الجوال / واتساب الشخصي',
+        lbl_phone_company: 'Business Mobile',
+        btn_call: 'اتصال',
+        btn_wa: 'واتساب',
+        btn_copy: 'نسخ',
+        contact_online_title: 'البريد الإلكتروني وLinkedIn',
+        lbl_email: 'البريد الإلكتروني',
+        btn_email: 'مراسلة',
+        btn_linkedin: 'LinkedIn ↗',
+        spec_value: 'القيمة / الحجم',
+        spec_scope: 'النطاق والمكونات',
+        spec_details: 'التفاصيل والمواصفات الفنية',
+        spec_notes: 'ملاحظات المشروع',
+        btn_save_notes: 'حفظ الملاحظة',
+        notes_placeholder: 'أضف ملاحظات الموقع أو مخططات التنفيذ أو المراحل...',
+        spec_visuals: 'الرسم الهندسي وصور المشروع',
+        btn_upload_photo: '+ إضافة صورة',
+        copied_msg: 'تم النسخ: ',
+        photo_added: 'تمت إضافة الصورة وحفظها.',
+        notes_saved: 'تم حفظ ملاحظة المشروع.',
+        reset_done: 'تمت استعادة البيانات والصور المحفوظة.',
+        cv_updated: 'تم تحديث ملف السيرة الذاتية بنجاح.',
+        cv_missing_hint: 'ضع ملف Mohamed-ElGohary-CV.pdf بجانب الموقع ليكون متاحاً لكل الزوار.',
+        edit_mode_on: 'تم تفعيل وضع التعديل (Edit Mode)',
+        edit_mode_off: 'تم إخفاء وضع التعديل (View Mode)'
+      },
+      en: {
+        brandName: 'Mohamed El-Gohary',
+        langBtn: 'العربية',
+        nav_about: 'About',
+        nav_resume: 'Resume',
+        nav_portfolio: 'Portfolio',
+        nav_contact: 'Contact',
+        summary_label: 'Summary',
+        heroTitle: 'Mohamed El-Sayed El-Gohary, PMP',
+        heroRoleLine: 'PMP-Certified Project Manager · Civil Engineer (B.Sc.) · Saudi Council of Engineers Member',
+        summaryText: 'PMP-certified Project Manager and Civil Engineer with 17+ years of progressive leadership across building, hospitality/resort, educational, commercial, residential, sports, and infrastructure projects in Saudi Arabia and Egypt, managing the full project lifecycle from estimation, planning, and procurement to execution, QA/QC, cost control, and final handover.',
+        about_label: 'About',
+        aboutText: 'Based in Al Madinah and Yanbu, Saudi Arabia, with extensive technical office and site execution experience across consultants, subcontractors, and regulatory authorities (PMP ID: 3644154 valid until September 2029; Saudi Council of Engineers active membership ID: 134865).',
+        card_resume_hint: 'Experience, credentials & education',
+        card_portfolio_hint: '10 projects & full drill-down specs',
+        card_contact_hint: 'Phone, WhatsApp, email & LinkedIn',
+        fieldBadgeLabel: 'Field Execution · KSA',
+        fieldBadgeSub: 'Site Construction & Structural Supervision',
+        btn_replace_field: 'Replace Photo',
+        btn_replace_portrait: 'Update Portrait',
+        resume_heading: 'Curriculum Vitae',
+        btn_download_cv: 'Download CV',
+        btn_update_cv: 'Update CV File',
+        res_creds_title: 'Credentials, Memberships & Courses',
+        res_edu_title: 'Education, Skills & Additional Info',
+        res_exp_title: 'Work Experience (17+ Years · Saudi Arabia & Egypt)',
+        portfolio_heading: 'Selected Projects (10)',
+        portfolioIntro: 'Concise overview of 10 projects delivered or led across Saudi Arabia and Egypt. Click any project title or details button to view full technical specifications, upload custom photos, and save notes.',
+        btn_reset_saved: 'Reset Saved Data',
+        btn_details: 'Details →',
+        contact_heading: 'Direct Contact',
+        contact_phone_title: 'Phone & WhatsApp',
+        lbl_phone_personal: 'Personal Mobile / WhatsApp',
+        lbl_phone_company: 'Business Mobile',
+        btn_call: 'Call',
+        btn_wa: 'WhatsApp',
+        btn_copy: 'Copy',
+        contact_online_title: 'Email & LinkedIn',
+        lbl_email: 'Email',
+        btn_email: 'Email',
+        btn_linkedin: 'LinkedIn ↗',
+        spec_value: 'Value / Scale',
+        spec_scope: 'Scope & Components',
+        spec_details: 'Technical Scope & Specifications',
+        spec_notes: 'Project Notes',
+        btn_save_notes: 'Save Note',
+        notes_placeholder: 'Add site observations, shop drawing notes, or milestone details...',
+        spec_visuals: 'Engineering Illustration & Project Photos',
+        btn_upload_photo: '+ Add Photo',
+        copied_msg: 'Copied: ',
+        photo_added: 'Photo added and saved.',
+        notes_saved: 'Project note saved.',
+        reset_done: 'Saved data and photos reset.',
+        cv_updated: 'CV file updated and ready.',
+        cv_missing_hint: 'Place Mohamed-ElGohary-CV.pdf next to the site for all visitors.',
+        edit_mode_on: 'Edit Mode enabled',
+        edit_mode_off: 'Edit Mode hidden (View Mode)'
+      }
+    };
+
+    // =========================================================================
+    // 4. State & localStorage Persistence
+    // =========================================================================
+    const PROJECTS_STORAGE_KEY = 'elgohary_portfolio_projects_v2';
+    const MEDIA_STORAGE_KEY = 'elgohary_portfolio_media_v2';
+    const CV_STORAGE_KEY = 'elgohary_portfolio_cv_v1';
+    const EDIT_MODE_STORAGE_KEY = 'elgohary_edit_mode_v1';
+
+    function resolveInitialEditMode() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('edit') === '1') {
+          sessionStorage.setItem(EDIT_MODE_STORAGE_KEY, '1');
+          return true;
+        }
+        if (params.get('edit') === '0') {
+          sessionStorage.removeItem(EDIT_MODE_STORAGE_KEY);
+          return false;
+        }
+        return sessionStorage.getItem(EDIT_MODE_STORAGE_KEY) === '1';
+      } catch (e) {
+        return false;
+      }
+    }
+
+    let editMode = resolveInitialEditMode();
+    let brandTapCount = 0;
+    let brandTapTimer = null;
+
+    function applyEditModeVisibility() {
+      document.querySelectorAll('.edit-only').forEach((el) => {
+        el.classList.toggle('hidden', !editMode);
+      });
+      const notesBox = document.getElementById('modalProjNotes');
+      if (notesBox) {
+        notesBox.readOnly = !editMode;
+      }
+    }
+
+    function setEditMode(enabled, notify = true) {
+      editMode = Boolean(enabled);
+      try {
+        if (editMode) {
+          sessionStorage.setItem(EDIT_MODE_STORAGE_KEY, '1');
+        } else {
+          sessionStorage.removeItem(EDIT_MODE_STORAGE_KEY);
+        }
+      } catch (e) {}
+      applyEditModeVisibility();
+      if (activeModalProjectId) {
+        renderModalBody(activeModalProjectId);
+      }
+      if (notify) {
+        showToast(editMode ? LABELS[lang].edit_mode_on : LABELS[lang].edit_mode_off);
+      }
+    }
+
+    function handleBrandClick() {
+      navigateTo('about');
+      brandTapCount += 1;
+      clearTimeout(brandTapTimer);
+      brandTapTimer = setTimeout(() => {
+        brandTapCount = 0;
+      }, 1500);
+      if (brandTapCount >= 5) {
+        brandTapCount = 0;
+        setEditMode(!editMode, true);
+      }
+    }
+
+    let lang = localStorage.getItem('elgohary_lang') || 'en';
+    let activeView = 'about';
+    let activeModalProjectId = null;
+    let projects = loadProjects();
+    let mediaState = loadMedia();
+    let uploadedCvState = loadUploadedCv();
+
+    function loadProjects() {
+      const baseProjects = cloneInitialProjects();
+      try {
+        const raw = localStorage.getItem(PROJECTS_STORAGE_KEY);
+        const savedMap = raw ? JSON.parse(raw) : {};
+        return baseProjects.map((p) => {
+          const saved = savedMap && savedMap[p.id];
+          return {
+            ...p,
+            photos: saved && Array.isArray(saved.photos) ? saved.photos : p.photos,
+            notes: saved && typeof saved.notes === 'string' ? saved.notes : p.notes
+          };
+        });
+      } catch (e) {
+        return baseProjects;
+      }
+    }
+
+    function loadUploadedCv() {
+      try {
+        const raw = localStorage.getItem(CV_STORAGE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function handleCvFileUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        uploadedCvState = {
+          name: file.name || 'Mohamed-ElGohary-CV.pdf',
+          dataUrl: e.target.result
+        };
+        try {
+          localStorage.setItem(CV_STORAGE_KEY, JSON.stringify(uploadedCvState));
+        } catch (err) {
+          showToast(lang === 'ar' ? 'حجم ملف CV كبير للتخزين المحلي؛ ضعه باسم Mohamed-ElGohary-CV.pdf بجانب الموقع.' : 'CV file is too large for local storage; place Mohamed-ElGohary-CV.pdf next to the site.');
+        }
+        syncCvDownloadLink();
+        showToast(LABELS[lang].cv_updated);
+      };
+      reader.readAsDataURL(file);
+      event.target.value = '';
+    }
+
+    function syncCvDownloadLink() {
+      const link = document.getElementById('downloadCvLink');
+      if (!link) return;
+      if (uploadedCvState && uploadedCvState.dataUrl) {
+        link.href = uploadedCvState.dataUrl;
+        link.setAttribute('download', uploadedCvState.name || 'Mohamed-ElGohary-CV.pdf');
+      } else {
+        link.href = DEFAULT_CV_PATH;
+        link.setAttribute('download', 'Mohamed-ElGohary-CV.pdf');
+      }
+    }
+
+    function triggerDataUrlDownload(dataUrl, fileName) {
+      const a = document.createElement('a');
+      a.href = dataUrl;
+      a.download = fileName || 'Mohamed-ElGohary-CV.pdf';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    async function handleDownloadCv(event) {
+      if (uploadedCvState && uploadedCvState.dataUrl) {
+        event.preventDefault();
+        triggerDataUrlDownload(
+          uploadedCvState.dataUrl,
+          uploadedCvState.name || 'Mohamed-ElGohary-CV.pdf'
+        );
+        return;
+      }
+
+      if (window.location.protocol === 'file:') {
+        showToast(LABELS[lang].cv_missing_hint);
+        return;
+      }
+
+      event.preventDefault();
+      for (const path of CV_CANDIDATE_PATHS) {
+        try {
+          const resp = await fetch(path, { cache: 'no-store' });
+          if (!resp.ok) continue;
+          const blob = await resp.blob();
+          if (!blob || blob.size === 0) continue;
+          const fileName = path.split('/').pop() || 'Mohamed-ElGohary-CV.pdf';
+          const blobUrl = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = blobUrl;
+          a.download = fileName;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(blobUrl), 4000);
+          return;
+        } catch (err) {
+          // Try next candidate path
+        }
+      }
+
+      showToast(
+        lang === 'ar'
+          ? 'تأكد من وضع ملف السي في (PDF) في نفس فولدر index.html ثم أعد الرفع.'
+          : 'Make sure your CV (PDF) file is placed in the same folder as index.html and re-upload.'
+      );
+    }
+
+    function loadMedia() {
+      try {
+        const raw = localStorage.getItem(MEDIA_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return {
+          field: parsed.field || PUBLIC_MEDIA_PATHS.field,
+          portrait: parsed.portrait || PUBLIC_MEDIA_PATHS.portrait
+        };
+      } catch (e) {
+        return {
+          field: PUBLIC_MEDIA_PATHS.field,
+          portrait: PUBLIC_MEDIA_PATHS.portrait
+        };
+      }
+    }
+
+    function saveProjects() {
+      try {
+        const map = {};
+        projects.forEach((p) => {
+          map[p.id] = {
+            photos: p.photos || [],
+            notes: p.notes || ''
+          };
+        });
+        localStorage.setItem(PROJECTS_STORAGE_KEY, JSON.stringify(map));
+      } catch (e) {
+        showToast(lang === 'ar' ? 'تعذر الحفظ في التخزين المحلي.' : 'Could not save to local storage.');
+      }
+    }
+
+    function saveMedia() {
+      try {
+        localStorage.setItem(MEDIA_STORAGE_KEY, JSON.stringify(mediaState));
+      } catch (e) {
+        showToast(lang === 'ar' ? 'حجم الصورة كبير للتخزين المحلي.' : 'Image size exceeds local storage limit.');
+      }
+    }
+
+    function resetProjectsStorage() {
+      localStorage.removeItem(PROJECTS_STORAGE_KEY);
+      localStorage.removeItem(MEDIA_STORAGE_KEY);
+      localStorage.removeItem(CV_STORAGE_KEY);
+      uploadedCvState = null;
+      syncCvDownloadLink();
+      projects = cloneInitialProjects();
+      mediaState = {
+        field: PUBLIC_MEDIA_PATHS.field,
+        portrait: PUBLIC_MEDIA_PATHS.portrait
+      };
+      applyMediaSources();
+      renderPortfolio();
+      if (activeModalProjectId) renderModalBody(activeModalProjectId);
+      showToast(LABELS[lang].reset_done);
+    }
+
+    function applyMediaSources() {
+      const fieldImg = document.getElementById('fieldSiteImg');
+      const portraitImg = document.getElementById('personalPortraitImg');
+
+      if (fieldImg) {
+        const fieldFallback = createFieldPhotoFallback();
+        const fieldCandidates =
+          typeof mediaState.field === 'string' && mediaState.field.startsWith('data:')
+            ? [mediaState.field]
+            : Array.isArray(mediaState.field) && mediaState.field.length
+              ? mediaState.field
+              : PUBLIC_MEDIA_PATHS.field;
+        setImgWithCandidates(fieldImg, fieldCandidates, fieldFallback);
+        probeFirstAvailableImage(fieldCandidates, fieldFallback, (resolvedSrc) => {
+          if (resolvedSrc && fieldImg.getAttribute('src') !== resolvedSrc) {
+            fieldImg.onerror = null;
+            fieldImg.src = resolvedSrc;
+          }
+        });
+      }
+
+      if (portraitImg) {
+        const portraitFallback = createPortraitFallback();
+        const portraitCandidates =
+          typeof mediaState.portrait === 'string' && mediaState.portrait.startsWith('data:')
+            ? [mediaState.portrait]
+            : Array.isArray(mediaState.portrait) && mediaState.portrait.length
+              ? mediaState.portrait
+              : PUBLIC_MEDIA_PATHS.portrait;
+        setImgWithCandidates(portraitImg, portraitCandidates, portraitFallback);
+        probeFirstAvailableImage(portraitCandidates, portraitFallback, (resolvedSrc) => {
+          if (resolvedSrc && portraitImg.getAttribute('src') !== resolvedSrc) {
+            portraitImg.onerror = null;
+            portraitImg.src = resolvedSrc;
+          }
+        });
+      }
+    }
+
+    function handleCustomPhoto(event, slot) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        mediaState[slot] = e.target.result;
+        saveMedia();
+        applyMediaSources();
+        showToast(LABELS[lang].photo_added);
+      };
+      reader.readAsDataURL(file);
+      event.target.value = '';
+    }
+
+    // =========================================================================
+    // 5. Navigation & Language Control
+    // =========================================================================
+    function navigateTo(viewName) {
+      const validViews = ['about', 'resume', 'portfolio', 'contact'];
+      activeView = validViews.includes(viewName) ? viewName : 'about';
+
+      validViews.forEach((v) => {
+        const el = document.getElementById('view-' + v);
+        if (el) el.classList.toggle('hidden', v !== activeView);
+      });
+
+      document.querySelectorAll('.nav-link').forEach((btn) => {
+        const isCurrent = btn.getAttribute('data-nav') === activeView;
+        btn.classList.toggle('text-blueSoft', isCurrent);
+        btn.classList.toggle('text-inkMuted', !isCurrent);
+        btn.classList.toggle('bg-navyCard', isCurrent);
+        btn.classList.toggle('border', isCurrent);
+        btn.classList.toggle('border-navyBorder', isCurrent);
+        btn.classList.toggle('font-semibold', isCurrent);
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleLanguage() {
+      lang = lang === 'ar' ? 'en' : 'ar';
+      localStorage.setItem('elgohary_lang', lang);
+      applyLanguage();
+      renderResume();
+      renderPortfolio();
+      if (activeModalProjectId) renderModalBody(activeModalProjectId);
+    }
+
+    function applyLanguage() {
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (LABELS[lang][key] !== undefined) {
+          el.textContent = LABELS[lang][key];
+        }
+      });
+
+      document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (LABELS[lang][key] !== undefined) {
+          el.setAttribute('placeholder', LABELS[lang][key]);
+        }
+      });
+
+      document.querySelectorAll('[data-i18n-title]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-title');
+        if (LABELS[lang][key] !== undefined) {
+          el.setAttribute('title', LABELS[lang][key]);
+        }
+      });
+
+      document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-aria');
+        if (LABELS[lang][key] !== undefined) {
+          el.setAttribute('aria-label', LABELS[lang][key]);
+        }
+      });
+
+      document.getElementById('brandName').textContent = LABELS[lang].brandName;
+      document.getElementById('langBtn').textContent = LABELS[lang].langBtn;
+      document.getElementById('heroTitle').textContent = LABELS[lang].heroTitle;
+      document.getElementById('heroRoleLine').textContent = LABELS[lang].heroRoleLine;
+      document.getElementById('summaryText').textContent = LABELS[lang].summaryText;
+      document.getElementById('aboutText').textContent = LABELS[lang].aboutText;
+      document.getElementById('fieldBadgeLabel').textContent = LABELS[lang].fieldBadgeLabel;
+      document.getElementById('fieldBadgeSub').textContent = LABELS[lang].fieldBadgeSub;
+      document.getElementById('portfolioIntro').textContent = LABELS[lang].portfolioIntro;
+    }
+
+    // =========================================================================
+    // 6. Render Resume & Portfolio
+    // =========================================================================
+    function renderResume() {
+      const data = RESUME_CONTENT[lang] || RESUME_CONTENT.ar;
+
+      const nameEl = document.getElementById('resProfileName');
+      const headlineEl = document.getElementById('resProfileHeadline');
+      const summaryEl = document.getElementById('resProfileSummary');
+      const badgesEl = document.getElementById('resCredBadges');
+      const credsEl = document.getElementById('resumeCredsList');
+      const eduEl = document.getElementById('resumeEduList');
+      const expEl = document.getElementById('resumeExpList');
+
+      if (nameEl) nameEl.textContent = data.profileName;
+      if (headlineEl) headlineEl.textContent = data.profileHeadline;
+      if (summaryEl) summaryEl.textContent = data.profileSummary;
+
+      if (badgesEl) {
+        badgesEl.innerHTML = data.badges
+          .map(
+            (b) =>
+              `<span class="px-3 py-1 rounded-lg bg-navySurface border border-navyRing/70 text-xs font-medium text-blueSoft">${escapeHtml(b)}</span>`
+          )
+          .join('');
+      }
+
+      if (credsEl) {
+        credsEl.innerHTML = data.creds
+          .map(
+            (c) =>
+              `<li class="flex items-start gap-2.5"><span class="text-skySteel font-bold">•</span><span>${escapeHtml(c)}</span></li>`
+          )
+          .join('');
+      }
+
+      if (eduEl) {
+        eduEl.innerHTML = data.edu
+          .map(
+            (e) =>
+              `<li class="flex items-start gap-2.5"><span class="text-skySteel font-bold">•</span><span class="text-inkMuted">${escapeHtml(e)}</span></li>`
+          )
+          .join('');
+      }
+
+      if (expEl) {
+        expEl.innerHTML = data.exp
+          .map(
+            (item) => `
+            <div class="p-4 rounded-xl bg-navySurface border border-navyBorder space-y-2">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h4 class="text-sm sm:text-base font-bold text-inkPrimary">${escapeHtml(item.role)}</h4>
+                <span class="text-xs font-semibold text-blueSoft" dir="ltr">${escapeHtml(item.period)}</span>
+              </div>
+              <div class="text-xs font-medium text-skySteel">${escapeHtml(item.org)}</div>
+              <ul class="space-y-1.5 pt-1 text-xs sm:text-sm text-inkMuted leading-relaxed">
+                ${item.bullets
+                  .map(
+                    (b) =>
+                      `<li class="flex items-start gap-2"><span class="text-skySteel">▪</span><span>${escapeHtml(b)}</span></li>`
+                  )
+                  .join('')}
+              </ul>
+            </div>
+          `
+          )
+          .join('');
+      }
+    }
+
+    function renderPortfolio() {
+      const grid = document.getElementById('portfolioGrid');
+      grid.innerHTML = projects
+        .map((p, idx) => {
+          const fallbackSvg = generateProjectSvg(idx, p.svgTag.ar, p.svgTag.en, lang);
+          const hasCustomPhoto = p.photos && p.photos.length > 0;
+          const slotCandidates =
+            !hasCustomPhoto && Array.isArray(p.photoCandidates) && p.photoCandidates[0]
+              ? p.photoCandidates[0]
+              : [hasCustomPhoto ? p.photos[0] : fallbackSvg];
+          const mediaKey = `card-${p.id}-${lang}`;
+          registerMediaEntry(mediaKey, slotCandidates, fallbackSvg);
+
+          return `
+            <article class="rounded-xl bg-navyCard border border-navyBorder hover:border-navyRing transition-colors overflow-hidden flex flex-col justify-between">
+              <div>
+                <button
+                  type="button"
+                  onclick="openProjectModal('${escapeAttr(p.id)}')"
+                  class="block w-full text-start cursor-pointer"
+                >
+                  <img
+                    id="img-${mediaKey}"
+                    data-media-key="${escapeAttr(mediaKey)}"
+                    data-media-idx="0"
+                    data-fallback="${escapeAttr(fallbackSvg)}"
+                    src="${slotCandidates[0] || fallbackSvg}"
+                    alt="${escapeHtml(p.title[lang])}"
+                    onerror="advanceMediaFallback(this)"
+                    class="w-full h-44 object-cover bg-navySurface border-b border-navyBorder"
+                  />
+                </button>
+                <div class="p-5 space-y-2">
+                  <div class="text-xs text-inkMuted">${escapeHtml(p.location[lang])}</div>
+                  <h3 class="text-base sm:text-lg font-bold text-inkPrimary leading-snug">
+                    <button
+                      type="button"
+                      onclick="openProjectModal('${escapeAttr(p.id)}')"
+                      class="text-start hover:text-blueSoft transition-colors cursor-pointer"
+                    >
+                      ${escapeHtml(p.title[lang])}
+                    </button>
+                  </h3>
+                  <div class="text-xs font-semibold text-blueSoft">${escapeHtml(p.value[lang])}</div>
+                  <p class="text-xs sm:text-sm text-inkMuted leading-relaxed pt-1">
+                    ${escapeHtml(p.summary[lang])}
+                  </p>
+                </div>
+              </div>
+
+              <div class="px-5 py-3 bg-navySurface border-t border-navyBorder flex items-center justify-between gap-2">
+                <span class="text-xs text-inkMuted truncate">${escapeHtml(p.role[lang])}</span>
+                <button
+                  type="button"
+                  onclick="openProjectModal('${escapeAttr(p.id)}')"
+                  class="text-xs font-semibold text-blueSoft hover:underline shrink-0 cursor-pointer"
+                >
+                  ${LABELS[lang].btn_details}
+                </button>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      projects.forEach((p, idx) => {
+        const hasCustomPhoto = p.photos && p.photos.length > 0;
+        const slotCandidates =
+          !hasCustomPhoto && Array.isArray(p.photoCandidates) && p.photoCandidates[0]
+            ? p.photoCandidates[0]
+            : null;
+        if (!slotCandidates) return;
+        const fallbackSvg = generateProjectSvg(idx, p.svgTag.ar, p.svgTag.en, lang);
+        const mediaKey = `card-${p.id}-${lang}`;
+        probeFirstAvailableImage(slotCandidates, fallbackSvg, (resolvedSrc) => {
+          const imgEl = document.getElementById(`img-${mediaKey}`);
+          if (imgEl && resolvedSrc && imgEl.getAttribute('src') !== resolvedSrc) {
+            imgEl.onerror = null;
+            imgEl.src = resolvedSrc;
+          }
+        });
+      });
+    }
+
+    // =========================================================================
+    // 7. Project Modal, Notes & Photo Management
+    // =========================================================================
+    function openProjectModal(projectId) {
+      activeModalProjectId = projectId;
+      renderModalBody(projectId);
+      document.getElementById('projectModal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeProjectModal() {
+      activeModalProjectId = null;
+      document.getElementById('projectModal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function renderModalBody(projectId) {
+      const idx = projects.findIndex((p) => p.id === projectId);
+      if (idx === -1) return;
+      const p = projects[idx];
+
+      document.getElementById('modalProjLocation').textContent = p.location[lang];
+      document.getElementById('modalProjTitle').textContent = p.title[lang];
+      document.getElementById('modalProjRole').textContent = p.role[lang];
+      document.getElementById('modalProjValue').textContent = p.value[lang];
+      document.getElementById('modalProjScope').textContent = p.scope[lang];
+      document.getElementById('modalProjDetails').textContent = p.details[lang];
+      document.getElementById('modalProjNotes').value = p.notes || '';
+
+      const defaultSvg = generateProjectSvg(idx, p.svgTag.ar, p.svgTag.en, lang);
+      const hasCustomPhotos = Array.isArray(p.photos) && p.photos.length > 0;
+      const publicSlotCandidates =
+        !hasCustomPhotos && Array.isArray(p.photoCandidates) && p.photoCandidates[0]
+          ? p.photoCandidates[0]
+          : null;
+
+      const uploadedCards = (p.photos || []).map(
+        (src, pIdx) => `
+          <div class="relative rounded-xl overflow-hidden border border-navyBorder bg-navySurface">
+            <img
+              src="${src}"
+              alt="Project photo ${pIdx + 1}"
+              onerror="if(this.src!=='${escapeAttr(defaultSvg)}'){this.src='${escapeAttr(defaultSvg)}';}"
+              class="w-full h-44 object-cover"
+            />
+            <button
+              type="button"
+              onclick="deletePhoto(${pIdx})"
+              class="edit-only ${editMode ? '' : 'hidden'} absolute top-2 end-2 px-2.5 py-1 rounded-md bg-navyCanvas/90 border border-navyRing text-inkPrimary text-xs font-semibold cursor-pointer hover:border-skySteel"
+            >
+              ${lang === 'ar' ? 'حذف' : 'Remove'}
+            </button>
+          </div>
+        `
+      );
+
+      const publicPhotoCard = publicSlotCandidates
+        ? (() => {
+            const modalMediaKey = `modal-${p.id}-${lang}`;
+            registerMediaEntry(modalMediaKey, publicSlotCandidates, defaultSvg);
+            return `
+          <div class="rounded-xl overflow-hidden border border-navyBorder bg-navySurface">
+            <img
+              data-media-key="${escapeAttr(modalMediaKey)}"
+              data-media-idx="0"
+              data-fallback="${escapeAttr(defaultSvg)}"
+              src="${publicSlotCandidates[0] || defaultSvg}"
+              alt="${escapeHtml(p.title[lang])}"
+              onerror="advanceMediaFallback(this)"
+              class="w-full h-44 object-cover"
+            />
+          </div>
+        `;
+          })()
+        : '';
+
+      const svgCard = `
+        <div class="rounded-xl overflow-hidden border border-navyBorder bg-navySurface">
+          <img src="${defaultSvg}" alt="${escapeHtml(p.title[lang])}" class="w-full h-44 object-cover" />
+        </div>
+      `;
+
+      document.getElementById('modalProjMedia').innerHTML = svgCard + publicPhotoCard + uploadedCards.join('');
+      applyEditModeVisibility();
+    }
+
+    function saveCurrentProjectNotes() {
+      if (!activeModalProjectId) return;
+      const p = projects.find((item) => item.id === activeModalProjectId);
+      if (!p) return;
+
+      const noteBox = document.getElementById('modalProjNotes');
+      p.notes = noteBox ? noteBox.value : '';
+      saveProjects();
+      showToast(LABELS[lang].notes_saved);
+    }
+
+    function handlePhotoUpload(event) {
+      if (!activeModalProjectId) return;
+      const p = projects.find((item) => item.id === activeModalProjectId);
+      if (!p) return;
+
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+
+      p.photos = p.photos || [];
+      files.forEach((file) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          p.photos.push(e.target.result);
+          saveProjects();
+          renderPortfolio();
+          renderModalBody(activeModalProjectId);
+          showToast(LABELS[lang].photo_added);
+        };
+        reader.readAsDataURL(file);
+      });
+      event.target.value = '';
+    }
+
+    function deletePhoto(photoIndex) {
+      if (!activeModalProjectId) return;
+      const p = projects.find((item) => item.id === activeModalProjectId);
+      if (!p || !Array.isArray(p.photos)) return;
+
+      p.photos.splice(photoIndex, 1);
+      saveProjects();
+      renderPortfolio();
+      renderModalBody(activeModalProjectId);
+    }
+
+    // =========================================================================
+    // 8. Clipboard, Toast & Utility Helpers
+    // =========================================================================
+    function copyText(val) {
+      const inp = document.createElement('input');
+      inp.value = val;
+      document.body.appendChild(inp);
+      inp.select();
+      try {
+        document.execCommand('copy');
+      } catch (e) {}
+      document.body.removeChild(inp);
+      showToast(LABELS[lang].copied_msg + val);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toast');
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 2500);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escapeAttr(str) {
+      return String(str ?? '').replace(/'/g, "\\'");
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeProjectModal();
+    });
+
+    // Boot Application
+    if (!localStorage.getItem('elgohary_lang')) {
+      lang = 'en';
+    }
+    applyMediaSources();
+    syncCvDownloadLink();
+    applyLanguage();
+    renderResume();
+    renderPortfolio();
+    applyEditModeVisibility();
+    navigateTo('about');
+  </script>
+</body>
+</html>
